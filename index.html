@@ -83,6 +83,39 @@ button.big:disabled{opacity:.55}
 .priv{margin:4px 0 8px;font-size:14px;color:#14532d;font-weight:700}
 button.big.sub{background:#fff;color:#14532d;border:2px solid #166534}
 button.big.imp{background:#fffbeb;color:#92400e;border:2px solid #b45309}
+.wizOverlay{display:none;position:fixed;inset:0;background:rgba(20,40,25,.55);z-index:98;align-items:flex-end;justify-content:center;padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wizOverlay.on{display:flex}
+.wizCard{background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:94dvh;overflow-y:auto;padding:18px 16px 14px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.wizHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.wizHead h3{margin:0;font-size:21px;color:#14532d}
+.wizLater{flex:none;border:1px solid #9db3a2;background:#fff;border-radius:999px;padding:8px 12px;font-size:14px;color:#3f5546;min-height:40px}
+.wizProg{margin:12px 0 4px;font-size:14px;color:#3f5546;display:flex;justify-content:space-between;gap:8px}
+.wizBar{height:8px;background:#e5eee2;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.wizBar i{display:block;height:100%;background:#166534;border-radius:99px;transition:width .25s}
+.wizStep{font-size:20px;font-weight:800;margin:6px 0 4px}
+.wizHint{font-size:14px;color:#3f5546;margin:0 0 12px;line-height:1.55}
+.wizOpts{display:grid;gap:10px;margin:10px 0}
+.wizOpts button{min-height:58px;padding:14px;font-size:18px;text-align:left;border:2px solid #b9d2bd;border-radius:14px;background:#fff;color:#1c2b21;line-height:1.35}
+.wizOpts button.on{border-color:#166534;background:#eef5ee;font-weight:800;color:#14532d}
+.wizOpts .wizTag{font-size:12px;font-weight:700;background:#fef3c7;color:#92400e;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:2px}
+.wizOpts .wizCheck{float:right;color:#166534;font-weight:900}
+.wizFoot{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:-14px;background:#fff;padding:10px 0 4px;border-top:1px solid #e5eee2}
+.wizFoot button{flex:1;min-height:54px;font-size:16px;border-radius:12px;border:1px solid #9db3a2;background:#fff;color:#1c2b21;padding:8px 4px}
+.wizFoot button.primary{background:#166534;color:#fff;border-color:#166534;font-weight:800}
+.wizFoot button:disabled{opacity:.4}
+.wizSummary{border:1px solid #b7d8b0;background:#f4f8f4;border-radius:12px;padding:6px 14px;margin:10px 0}
+.wizSummary div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed #cfe0cb;font-size:15px;line-height:1.45}
+.wizSummary div:last-child{border-bottom:0}
+.wizSummary b{flex:none;color:#14532d}
+.wizSummary span{text-align:right;overflow-wrap:anywhere}
+.fmtCfgCard{border:1px solid #b7d8b0;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fbfdfb}
+.fmtCfgCard>summary{cursor:pointer;font-size:16px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fmtCfgCard>summary b{color:#14532d}
+.fmtCfgCard .oneLine{color:#3f5546;font-size:14px}
+.fmtCfgCard h4{margin:0 0 4px;font-size:17px;color:#14532d}
+.fmtCfgCard .wizSummary{margin:8px 0}
+.fixRuleRow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.fixRuleRow button{min-height:48px;padding:10px 14px;border:1.5px solid #166534;background:#fff;color:#14532d;border-radius:999px;font-size:15px;font-weight:700}
 .settle{font-size:14px}.settle th{background:#e8f2e9;color:#14532d;padding:8px 3px;font-size:15px}.settle td{padding:8px 3px;line-height:1.4;background:#fff}.settle tbody tr:nth-child(even) td{background:#f4f8f4}.settle .tot td{background:#e8f2e9;font-weight:800;color:#14532d}.settle .pos{color:#166534;font-weight:800}.settle .neg{color:#b42318;font-weight:800}
 </style></head><body>
 <header><h1>⛳ 高爾夫單次賽事記分</h1><small>免登入・資料只存本機・照片不上傳</small></header>
@@ -93,15 +126,16 @@ button.big.imp{background:#fffbeb;color:#92400e;border:2px solid #b45309}
 <main>
 <div id="bootMsg" class="card"><b>載入中…</b><p><small>若畫面一直空白，可能是舊草稿格式不相容或瀏覽器擋住本機儲存。請按下方重置（只清草稿，不清個人資料/常用選手/已保存紀錄）。</small></p><p id="bootErr" class="warn"></p><button class="big" style="background:#b91c1c" onclick="resetApp()">清除草稿並重置</button></div>
 <div id="askBox" style="display:none;position:fixed;inset:0;background:rgba(20,40,25,.45);z-index:99;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:420px;width:100%"><p id="askMsg" style="font-size:17px;line-height:1.6;margin:0 0 16px"></p><div style="display:flex;gap:10px"><button id="askNo" style="flex:1;min-height:52px;font-size:17px;border:1px solid #9db3a2;border-radius:12px;background:#fff">取消</button><button id="askYes" style="flex:1;min-height:52px;font-size:17px;border:0;border-radius:12px;background:#166534;color:#fff;font-weight:700">確認</button></div></div></div>
+<div id="wizardBox" class="wizOverlay" role="dialog" aria-modal="true" aria-label="遊戲規則逐項設定"></div>
 <div id="toastBox" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#14532d;color:#fff;padding:14px 20px;border-radius:12px;font-size:16px;z-index:100;max-width:90vw;text-align:center"></div>
 <script>
 window.toast=function(m){var t=document.getElementById("toastBox");t.textContent=m;t.style.display="block";clearTimeout(window.__toastT);window.__toastT=setTimeout(function(){t.style.display="none";},2600);};
-window.ask=function(m,cb){var b=document.getElementById("askBox");document.getElementById("askMsg").textContent=m;b.style.display="flex";document.getElementById("askYes").onclick=function(){b.style.display="none";cb();};document.getElementById("askNo").onclick=function(){b.style.display="none";};};
+window.ask=function(m,cb,yesLabel,noLabel,noCb){var b=document.getElementById("askBox");document.getElementById("askMsg").textContent=m;b.style.display="flex";var y=document.getElementById("askYes"),n=document.getElementById("askNo");y.textContent=yesLabel||"確認";n.textContent=noLabel||"取消";y.onclick=function(){b.style.display="none";cb();};n.onclick=function(){b.style.display="none";if(noCb)noCb();};};
 window.resetApp=function(){try{localStorage.removeItem("golfDraft");}catch(e){}location.reload();};
 window.addEventListener("error",function(e){if(window.__golfBooted)return;var b=document.getElementById("bootErr");if(b)b.textContent="載入錯誤："+(e.message||"未知錯誤")+"，請按上方「清除草稿並重置」。";});
 </script>
 <section id="setup" class="on">
-<div class="guide"><b>第一次使用：</b>① 選球場（或匯入成績）→ ② 填球員與差點 → ③ 勾賽制，按「開始記分」。
+<div class="guide"><b>第一次使用：</b>① 選球場（或匯入成績）→ ② 填球員與差點 → ③ 勾賽制——每個遊戲會逐項跳出規則設定，逐項選完（或跳過用預設）、確認整體摘要，才算設定完成；結果頁也可回去修正規則並即時重算。最後按「開始記分」。
 <details><summary>隱私與保存</summary><p><small>免登入、無帳號。照片只在你的手機瀏覽器內辨識，不會上傳到任何伺服器；第一次辨識需連網下載辨識引擎，之後瀏覽器會快取。草稿、個人資料與紀錄只存在這支手機的瀏覽器，清瀏覽器快取會消失，重要成績請下載圖檔或備份。預設不保留本場紀錄，保存方式在結果頁選擇。</small></p></details></div>
 <div id="lineBar" class="linebar" style="display:none">你正在 LINE 內建瀏覽器開啟：拍照、定位與下載可能受限。建議點右上角「⋯」→「以預設瀏覽器開啟」再使用；成績圖下載失敗時，可長按圖片保存。</div>
 <script>if(/Line\//i.test(navigator.userAgent||""))document.getElementById("lineBar").style.display="block";</script>
@@ -397,7 +431,9 @@ olympic:"兩種模式：①真金銀銅鐵推桿獎牌（預設）：逐洞在�
 birdie:"玩法：以約定基準逐洞計分，總分高者勝。基準三選一（本賽制規則設定）：抓鳥＝鳥以上才得分；抓帕＝帕以上得分；抓柏忌＝柏忌以上得分。標準分：抓鳥 老鷹2/鳥1；抓帕 老鷹3/鳥2/帕1；抓柏忌 老鷹4/鳥3/帕2/柏忌1。分值可切「只計次數」（達基準每洞1分）或「雙倍分」（標準分×2）。計分可切總桿/淨桿（淨桿依讓桿判定）。特殊：最近洞等獎項不在此統計，另行約定。 例：抓鳥標準分，甲1老鷹2鳥計4分，乙3鳥計3分，甲在前。抓帕標準分，甲2鳥3帕計7分，乙1老鷹2帕計5分。抓柏忌標準分，甲3帕5柏忌計11分，乙2鳥2柏忌計8分。結算（逐人對賭）：每位玩家與其他每位逐一比分數差，差1分收/付每分金額（預設100元，可調），合計零和。例（每分100）：抓帕基準A得1分、B C D各0分，A對每人多1分各收100，共+300，B C D各-100；A B各1分、C D各0分，A B各對C D多1分各收100、彼此同分不收付，各+200，C D各對A B少1分各付100、各-200；A鳥2分、B帕1分、C D各0分，A對B多1分收100、對C D各多2分各收200，共+500，B對A少1分付100、對C D各多1分各收100，淨+100，C D各-300。"
 };
 let openRules=new Set();
-let openFmtConfig=null; // 目前展開的賽制規則設定（一次一個；點欄位重繪時保留展開，選別的賽制才收起）
+let openFmtConfig=null; // 最近完成逐項設定的賽制（其設定摘要在開局頁展開顯示）
+let fmtWizard=null; // 規則逐項設定精靈：{f,stepId,returnTab}，一次一項、選完下一項、全部選完顯示摘要確認才結束
+let fmtConfigured=new Set(); // 已逐項選完並確認摘要的賽制
 let openResultGame=null; // 目前展開的各遊戲結果（一次一個；預設全部收折點開才看，重繪時保留展開）
 const MAX_MONEY_FORMATS=3; // 賽制可多選（15種都可同時看成績排名）；只有開金額結算的遊戲最多三種
 const MAX_FORMATS=MAX_MONEY_FORMATS; // 舊名保留相容：現指金額遊戲上限，非賽制選擇上限
@@ -3819,7 +3855,7 @@ function markDirty(){dirty=true;saveDraft();}
 document.addEventListener("input",()=>{if(!restoring)markDirty();});
 document.addEventListener("change",()=>{if(!restoring)markDirty();});
 function draftExtra(){return{customCourse:$("course")?$("course").value:"",courseSearch:$("courseSearch")?$("courseSearch").value:"",
- cr:$("cr")?$("cr").value:"",slope:$("slope")?$("slope").value:"",pcc:$("pcc")?$("pcc").value:"0",openRules:[...openRules],openFmtConfig,openResultGame};}
+ cr:$("cr")?$("cr").value:"",slope:$("slope")?$("slope").value:"",pcc:$("pcc")?$("pcc").value:"0",openRules:[...openRules],openFmtConfig,openResultGame,fmtConfigured:[...fmtConfigured]};}
 function saveDraft(){if(restoring)return;
  try{collect();store.set(DRAFT_KEY,makeDraft(state,state.tab,draftExtra()));}catch(e){}}
 function restoreDraft(){
@@ -3836,6 +3872,7 @@ function restoreDraft(){
  openRules=new Set((d.extra&&d.extra.openRules)||[]);
  openFmtConfig=(d.extra&&state.formats.includes(d.extra.openFmtConfig))?d.extra.openFmtConfig:null;
  openResultGame=(d.extra&&state.formats.includes(d.extra.openResultGame))?d.extra.openResultGame:null;
+ fmtConfigured=new Set(((d.extra&&d.extra.fmtConfigured)||[]).filter(f=>state.formats.includes(f)));
  renderCourseOptions();
  if(d.extra){$("course").value=d.extra.customCourse||"";$("courseSearch").value=d.extra.courseSearch||"";
   $("cr").value=d.extra.cr||"";$("slope").value=d.extra.slope||"";if($("pcc"))$("pcc").value=d.extra.pcc??"0";}
@@ -3856,7 +3893,7 @@ function doLoadExample(){
  const keep={profile:state.profile,roster:state.roster};
  Object.assign(state,exampleState());
  state.profile=keep.profile;state.roster=keep.roster;
- openRules=new Set();openFmtConfig=null;openResultGame=null;
+ openRules=new Set();openFmtConfig=null;openResultGame=null;fmtConfigured=new Set();fmtWizard=null;
  $("course").value="";$("courseSearch").value="";$("cr").value="";$("slope").value="";if($("pcc"))$("pcc").value="0";
  if($("customCourseBox"))$("customCourseBox").open=false;
  renderCourseOptions();
@@ -4241,6 +4278,175 @@ function allpairsBoxHTML(opt){ // 四人互抓一鍵：全員兩兩互比，不�
  return `<div class="peoriabox"><b>四人互抓一鍵（全員兩兩互比）</b>
  <p style="margin:6px 0"><small>已自動配好全部${pairs.length}組：${pairs.map(pair=>escHtml(pairLabel(state,pair))).join("；")}。逐組獨立結算、金額零和；判定（比洞/比桿）與金額在下方選。</small></p></div>`;
 }
+
+// ===== 遊戲規則逐項設定精靈：勾選遊戲當下跳出，一次一項、選完下一項，
+// 全部選完顯示整體設定摘要確認，才算設定結束；可上一步、跳過用預設。
+// 結果頁也可開啟修正，改完即時重算。=====
+function fmtName(f){return (FORMATS.find(x=>x[0]===f)||[])[1]||f;}
+function wizardKeys(f,opt){ // 目前情境下真正需要逐項選的選項（條件式選項只在相關時跳出）
+ let keys=(FORMAT_OPTIONS[f]||[]).slice();
+ // 拉斯比洞平洞要在選了每洞結算之後才問，移到金額算法之後
+ if(keys.includes("vegasMatchCarry")){keys=keys.filter(k=>k!=="vegasMatchCarry");
+  keys.splice(keys.indexOf("moneyMode")+1,0,"vegasMatchCarry");}
+ return keys
+  .filter(k=>!(f==="olympic"&&opt.olympicMode!=="rank"&&(k==="scoring"||HCP_OPTS.includes(k))))
+  .filter(k=>k!=="vegasCarryCap"||(opt.vegasScoreMode==="tensOnly"&&moneyModeOf(opt,f)!=="hole"))
+  .filter(k=>k!=="vegasMatchCarry"||moneyModeOf(opt,f)==="hole")
+  .filter(k=>k!=="skinsCarryCap"||opt.carry==="on")
+  .filter(k=>k!=="residual"||opt.carry==="on")
+  .filter(k=>k!=="remainder"||opt.money==="on")
+  .filter(k=>k!=="moneyMode"||opt.money==="on")
+  .filter(k=>k!=="splitOdd"||opt.handicapAlloc==="split")
+  .filter(k=>k!=="peoriaDraw"||f!=="peoria"||opt.peoriaMode!=="designated")
+  .filter(k=>!HCP_OPTS.includes(k)||(opt.scoring==="net"&&!verbalActive(state)))
+  .filter(k=>!(k==="handicapAlloc"||k==="splitOdd")||opt.handicapMode!=="none");}
+function wizardSteps(f){
+ const opt=optFor(state,f),steps=[];
+ if(TEAM_FORMATS.includes(f))steps.push({id:"team",title:"分隊設定",custom:true});
+ if(f==="match"||f==="nassau")steps.push({id:"pairs",title:"對戰配對",custom:true});
+ if(f==="sixes")steps.push({id:"sixesOrder",title:"666配對順序",custom:true});
+ if(f==="onethree")steps.push({id:"hero",title:"一對三主角",custom:true});
+ if(f==="allpairs")steps.push({id:"allpairs",title:"四人互抓配對",custom:true});
+ wizardKeys(f,opt).forEach(k=>steps.push({id:"opt:"+k,key:k,title:OPT_LABELS[k][0]}));
+ if(opt.money==="on")steps.push({id:"amount",title:"金額數字",custom:true});
+ if(f==="peoria")steps.push({id:"peoriaBox",title:"隱藏洞設定",custom:true});
+ return steps;}
+function optChoices(f,k){
+ let opts=OPT_LABELS[k][1];
+ if(k==="birdieBonus")opts=opts.filter(([v])=>f==="skins"?v!=="flip":v!=="double");
+ if(f==="sixes"&&k==="moneyMode")opts=[["point","每段（贏段固定金額）"],["hole","每洞（逐洞勝負固定金額）"]];
+ return opts;}
+function optValueLabel(f,k,opt){
+ const hit=optChoices(f,k).find(([v])=>v===opt[k]);
+ return hit?hit[1]:String(opt[k]??"");}
+function fmtSummaryRows(f){ // 整體設定狀況：特殊設定＋每一項選擇＋金額數字
+ const opt=optFor(state,f),rows=[];
+ if(TEAM_FORMATS.includes(f))rows.push(["分隊",
+  `A隊：${state.players.filter(p=>p.team==="A").map(p=>p.name).join("、")||"無"}；B隊：${state.players.filter(p=>p.team==="B").map(p=>p.name).join("、")||"無"}`]);
+ if(f==="match"||f==="nassau")rows.push(["對戰配對",
+  pairsFor(state,f,opt).map(pair=>pairLabel(state,pair)).join("；")||"未配對"]);
+ if(f==="sixes"&&state.players.length>=4)rows.push(["666配對順序",
+  normalizeSixesOrder(opt.sixesOrder,state.players.length).map(i=>state.players[i].name).join(" → ")]);
+ if(f==="onethree"&&state.players.length)rows.push(["主角",
+  state.players[Math.min(Math.max(0,Math.round(+opt.hero)||0),state.players.length-1)].name]);
+ if(f==="allpairs")rows.push(["配對",
+  duelPairsFor(state,"allpairs",opt).map(pair=>pairLabel(state,pair)).join("；")||"—"]);
+ if(verbalActive(state)&&formatUsesHandicap(f,opt,state))
+  rows.push(["讓桿","口頭約定讓分（以最強者為基準，取代差點讓桿）"]);
+ wizardKeys(f,opt).forEach(k=>rows.push([OPT_LABELS[k][0],optValueLabel(f,k,opt)]));
+ if(opt.money==="on")rows.push([moneyModeOf(opt,f)==="hole"?"每洞金額":
+   f==="sixes"?"每段金額":"每分金額",
+   `${moneyModeOf(opt,f)==="hole"?opt.perHole:opt.perPoint} 元`],
+  ["每人上限",+opt.cap?opt.cap+" 元":"不設"]);
+ if(f==="peoria"){const info=peoriaHiddenHoles(state,opt);
+  rows.push(["隱藏洞",opt.peoriaMode==="designated"
+   ?`指定洞 ${info.holes.length} 洞${info.holes.length?"：第"+info.holes.map(h=>h+1).join("、")+"洞":"（結算時照主辦公布輸入）"}`
+   :`隨機密封抽取 ${info.holes.length} 洞（結算時公布）`]);}
+ return rows;}
+function fmtSummaryHTML(f){
+ return `<div class="wizSummary">${fmtSummaryRows(f).map(([a,b])=>
+  `<div><b>${escHtml(a)}</b><span>${escHtml(b)}</span></div>`).join("")}</div>`;}
+function fmtSummaryLine(f){ // 收折時的一行摘要
+ return fmtSummaryRows(f).map(([,b])=>b).join("・");}
+function teamBoxHTML(f){
+ return `<div><b>分隊設定（A/B隊${state.formats.filter(x=>TEAM_FORMATS.includes(x)).length>1?"，各分隊賽制共用同一分隊":""}）</b>
+ <div class="strongrow" style="grid-template-columns:repeat(${state.players.length},minmax(0,1fr))">${state.players.map((p,i)=>`<button class="${p.team==="A"?"on":""}" title="${escHtml(p.name)}" onclick="toggleTeamInConfig(${i})">${escHtml(p.name)}・${p.team}隊</button>`).join("")}</div>
+ <p><small>點球員切換A/B隊；拉斯/四球需2對2。目前 A隊：${state.players.filter(p=>p.team==="A").map(p=>escHtml(p.name)).join("、")||"無"}；B隊：${state.players.filter(p=>p.team==="B").map(p=>escHtml(p.name)).join("、")||"無"}。選好按「選好了，下一項」。</small></p></div>`;}
+function amountBoxHTML(f,opt){
+ return `<div class="grid"><div>${moneyModeOf(opt,f)==="hole"
+  ?`<label>每洞金額（預設100，該洞勝負固定金額）</label><input type=number value="${opt.perHole}" onchange="setFmtOpt('${f}','perHole',+this.value)"><p><small>${MONEY_HOLE_DESC[f]||""}</small></p>`
+  :`<label>${f==="sixes"?"每段金額（贏段隊每人得、輸段隊每人付）":f==="birdie"?"每分金額（逐人對賭，差1分收/付此金額）":f==="vegas"?"每分金額（拉斯分數差×此金額）":"每分金額（分數差×此金額）"}</label><input type=number value="${opt.perPoint}" onchange="setFmtOpt('${f}','perPoint',+this.value)">`}</div>
+ <div><label>每人上限（0=不設）</label><input type=number value="${opt.cap}" onchange="setFmtOpt('${f}','cap',+this.value)"></div></div>
+ <p><small>改好數字按「選好了，下一項」；不改就跳過用預設。</small></p>`;}
+function openFmtWizard(f,returnTab){
+ if(!state.formats.includes(f))return;
+ const steps=wizardSteps(f);
+ fmtWizard={f,stepId:steps.length?steps[0].id:"summary",returnTab:returnTab||state.tab||"setup"};
+ renderWizard();saveDraft();}
+function closeFmtWizard(){fmtWizard=null;renderWizard();saveDraft();}
+function wizardGo(delta){ // 上一步／下一項／跳過（用目前預設值）都走這裡
+ if(!fmtWizard)return;
+ const steps=wizardSteps(fmtWizard.f);
+ if(fmtWizard.stepId==="summary"){
+  if(delta<0&&steps.length)fmtWizard.stepId=steps[steps.length-1].id;
+  renderWizard();return;}
+ const idx=steps.findIndex(st=>st.id===fmtWizard.stepId);
+ const next=idx+delta;
+ if(next<0)return;
+ fmtWizard.stepId=next>=steps.length?"summary":steps[next].id;
+ renderWizard();}
+function wizardPick(f,k,v){ // 選完這一項自動跳下一項（條件式新項目會即時出現）
+ if(!fmtWizard||fmtWizard.f!==f)return;
+ if(!applyFmtOpt(f,k,v)){renderSetupAnchored();return;} // 金額上限擋下：停在這一項
+ const steps=wizardSteps(f);
+ const idx=steps.findIndex(st=>st.id==="opt:"+k);
+ fmtWizard.stepId=(idx>=0&&idx+1<steps.length)?steps[idx+1].id:"summary";
+ renderSetupAnchored();renderScore();renderResults();}
+function wizardFinish(chain){ // 摘要確認完成才算整個設定結束
+ if(!fmtWizard)return;
+ const f=fmtWizard.f,returnTab=fmtWizard.returnTab;
+ fmtConfigured.add(f);openFmtConfig=f;
+ const next=chain?state.formats.find(x=>x!==f&&!fmtConfigured.has(x)):null;
+ fmtWizard=null;
+ renderSetup();renderScore();renderResults();saveDraft();
+ if(next){toast(`「${fmtName(f)}」設定完成，接著設定「${fmtName(next)}」`);
+  openFmtWizard(next,returnTab);}
+ else toast(returnTab==="result"
+  ?`「${fmtName(f)}」規則已修正，結果已即時重算`
+  :`「${fmtName(f)}」規則設定完成`);}
+function renderWizard(){
+ const box=$("wizardBox");if(!box)return;
+ if(!fmtWizard||!state.formats.includes(fmtWizard.f)){
+  fmtWizard=null;box.className="wizOverlay";box.innerHTML="";
+  document.body.style.overflow="";return;}
+ const f=fmtWizard.f,name=fmtName(f),opt=optFor(state,f);
+ const steps=wizardSteps(f);
+ const isSummary=fmtWizard.stepId==="summary";
+ let idx=steps.findIndex(st=>st.id===fmtWizard.stepId);
+ if(!isSummary&&idx<0){idx=0;fmtWizard.stepId=steps.length?steps[0].id:"summary";}
+ const step=isSummary?null:steps[idx];
+ const pct=isSummary?100:Math.round(idx/Math.max(1,steps.length)*100);
+ let body="";
+ if(isSummary){
+  const next=fmtWizard.returnTab!=="result"
+   ?state.formats.find(x=>x!==f&&!fmtConfigured.has(x)):null;
+  body=`<div class="wizStep">全部選完，請確認整體設定</div>
+  <p class="wizHint">以下是「${escHtml(name)}」的完整設定狀況，確認無誤按完成，才算整個設定結束；要改哪一項按「上一步」回去逐項修正。</p>
+  ${fmtSummaryHTML(f)}
+  <div class="wizFoot"><button type="button" onclick="wizardGo(-1)">← 上一步</button>
+  ${next?`<button type="button" onclick="wizardFinish(false)">先到這裡</button>
+  <button type="button" class="primary" onclick="wizardFinish(true)">完成，設定下一個：${escHtml(fmtName(next))} →</button>`
+  :`<button type="button" class="primary" onclick="wizardFinish(false)">✓ 確認完成設定</button>`}</div>`;
+ }else if(step.key){
+  const k=step.key,def=defaultFmtOpt(f)[k];
+  body=`<div class="wizStep">${escHtml(step.title)}</div>
+  <p class="wizHint">點一個選項就自動跳下一項；不想選可跳過用預設（標「預設」者）。</p>
+  <div class="wizOpts">${optChoices(f,k).map(([v,n])=>
+   `<button type="button" class="${opt[k]===v?"on":""}" onclick="wizardPick('${f}','${k}','${v}')">${escHtml(n)}${v===def?'<span class="wizTag">預設</span>':""}${opt[k]===v?'<span class="wizCheck">✓</span>':""}</button>`).join("")}</div>
+  <div class="wizFoot"><button type="button" ${idx===0?"disabled":""} onclick="wizardGo(-1)">← 上一步</button>
+  <button type="button" onclick="wizardGo(1)">跳過（用預設）→</button></div>`;
+ }else{
+  const custom={team:()=>teamBoxHTML(f),
+   pairs:()=>pairBoxHTML(f,opt),sixesOrder:()=>sixesBoxHTML(opt),
+   hero:()=>onethreeBoxHTML(opt),allpairs:()=>allpairsBoxHTML(opt),
+   amount:()=>amountBoxHTML(f,opt),peoriaBox:()=>peoriaBoxHTML(false)}[step.id];
+  body=`<div class="wizStep">${escHtml(step.title)}</div>
+  <p class="wizHint">在下方選好後按「選好了，下一項」；不改可跳過用預設。</p>
+  ${custom?custom():""}
+  <div class="wizFoot"><button type="button" ${idx===0?"disabled":""} onclick="wizardGo(-1)">← 上一步</button>
+  <button type="button" onclick="wizardGo(1)">跳過（用預設）</button>
+  <button type="button" class="primary" onclick="wizardGo(1)">${idx+1>=steps.length?"選好了，看整體摘要":"選好了，下一項"} →</button></div>`;
+ }
+ box.className="wizOverlay on";
+ box.innerHTML=`<div class="wizCard">
+  <div class="wizHead"><h3>${escHtml(name)}・規則逐項設定</h3>
+  <button type="button" class="wizLater" onclick="closeFmtWizard()">稍後再設定 ✕</button></div>
+  <div class="wizProg"><span>${isSummary?"全部選完・確認摘要":`第 ${idx+1} 項／共 ${steps.length} 項`}</span><span>選完才算設定結束</span></div>
+  <div class="wizBar"><i style="width:${pct}%"></i></div>
+  ${body}</div>`;
+ document.body.style.overflow="hidden";
+ const card=box.querySelector(".wizCard");if(card)card.scrollTop=0;}
+
 function renderSetup(){
  $("date").value=state.date; if(!$("courseSelect").options.length)renderCourseOptions();
  const np=$("nplayers");np.innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option ${n===state.players.length?"selected":""}>${n}</option>`).join("");
@@ -4277,30 +4483,13 @@ function renderSetup(){
  const effMoney=effectiveMoneyFormats(state);
  $("fmtCount").textContent=`已選 ${state.formats.length} 種賽制（可多選，15種都可同時看成績排名）・金額遊戲 ${effMoney.length}/${MAX_MONEY_FORMATS} 種${effMoney.length?"："+effMoney.map(f=>(FORMATS.find(x=>x[0]===f)||[])[1]||f).join("、"):""}`;
  $("fmtMsg").textContent=state.fmtMsg||"";
- $("formatConfigs").innerHTML=state.formats.map(f=>{
-   const name=(FORMATS.find(x=>x[0]===f)||[])[1]||f; const opt=optFor(state,f);
-   const keys=(FORMAT_OPTIONS[f]||[])
-     .filter(k=>!(f==="olympic"&&opt.olympicMode!=="rank"&&(k==="scoring"||HCP_OPTS.includes(k))))
-     .filter(k=>k!=="vegasCarryCap"||(opt.vegasScoreMode==="tensOnly"&&moneyModeOf(opt,f)!=="hole"))
-     .filter(k=>k!=="vegasMatchCarry"||moneyModeOf(opt,f)==="hole")
-     .filter(k=>k!=="skinsCarryCap"||opt.carry==="on")
-     .filter(k=>k!=="remainder"||opt.money==="on")
-     .filter(k=>k!=="splitOdd"||opt.handicapAlloc==="split")
-     .filter(k=>k!=="peoriaDraw"||f!=="peoria"||opt.peoriaMode!=="designated")
-     .filter(k=>!HCP_OPTS.includes(k)||(opt.scoring==="net"&&!verbalActive(state)));
-   const teamBox=TEAM_FORMATS.includes(f)?`<div><b>分隊設定（A/B隊${state.formats.filter(x=>TEAM_FORMATS.includes(x)).length>1?"，各分隊賽制共用同一分隊":""}）</b><div class="strongrow" style="grid-template-columns:repeat(${state.players.length},minmax(0,1fr))">${state.players.map((p,i)=>`<button class="${p.team==="A"?"on":""}" title="${escHtml(p.name)}" onclick="toggleTeamInConfig(${i})">${escHtml(p.name)}・${p.team}隊</button>`).join("")}</div><details><summary>分隊說明</summary><p><small>點球員切換A/B隊；拉斯/四球需2對2。慣用隊別由個人資料/常用選手預設帶入。</small></p></details><p><small>目前 A隊：${state.players.filter(p=>p.team==="A").map(p=>escHtml(p.name)).join("、")||"無"}；B隊：${state.players.filter(p=>p.team==="B").map(p=>escHtml(p.name)).join("、")||"無"}。</small></p></div>`:"";
-   return `<details data-fmt="${f}" ${openFmtConfig===f?"open":""} ontoggle="fmtConfigToggled('${f}',this)"><summary>${escHtml(name)}的規則設定（金額${opt.money==="on"?"開":"關"}，${openFmtConfig===f?"設定中，點按收起":"點開設定"}）</summary>`+teamBox+
-     (verbalActive(state)&&formatUsesHandicap(f,opt,state)?`<p class="badge">口頭約定讓分已啟用，取代本賽制差點讓桿設定</p>`:"")+
-     ((f==="match"||f==="nassau")?pairBoxHTML(f,opt):"")+(f==="sixes"?sixesBoxHTML(opt):"")+(f==="onethree"?onethreeBoxHTML(opt):"")+(f==="allpairs"?allpairsBoxHTML(opt):"")+keys.map(k=>{
-     let opts=OPT_LABELS[k][1];
-     if(k==="birdieBonus")opts=opts.filter(([v])=>f==="skins"?v!=="flip":v!=="double");
-     if(f==="sixes"&&k==="moneyMode")opts=[["point","每段（贏段固定金額）"],["hole","每洞（逐洞勝負固定金額）"]];
-     return `<div><b>${OPT_LABELS[k][0]}</b><div class="seg">`+opts.map(([v,n])=>
-       `<button class="${opt[k]===v?"on":""}" onclick="setFmtOpt('${f}','${k}','${v}')">${n}</button>`).join("")+`</div></div>`;}).join("")+
-     (opt.money==="on"?`<div class="grid"><div>${moneyModeOf(opt,f)==="hole"?`<label>每洞金額（預設100，該洞勝負固定金額）</label><input type=number value="${opt.perHole}" onchange="setFmtOpt('${f}','perHole',+this.value)"><p><small>${MONEY_HOLE_DESC[f]||""}</small></p>`:`<label>${f==="sixes"?"每段金額（贏段隊每人得、輸段隊每人付）":f==="birdie"?"每分金額（逐人對賭，差1分收/付此金額）":f==="vegas"?"每分金額（拉斯分數差×此金額）":"每分金額（分數差×此金額）"}</label><input type=number value="${opt.perPoint}" onchange="setFmtOpt('${f}','perPoint',+this.value)">`}</div>
-     <div><label>每人上限（0=不設）</label><input type=number value="${opt.cap}" onchange="setFmtOpt('${f}','cap',+this.value)"></div></div>`:"")+
-     (f==="peoria"?peoriaBoxHTML(false):"")+
-     `</details>`;}).join("");
+ $("formatConfigs").innerHTML=state.formats.length?state.formats.map(f=>{
+   const name=fmtName(f);const done=fmtConfigured.has(f);
+   return `<details class="fmtCfgCard" data-fmt-card="${f}"><summary title="${escHtml(name)}：${escHtml(fmtSummaryLine(f))}"><b>${escHtml(name)}</b> ${done?'<span class="ok">✓</span>':'<span class="badge">未設定・用預設</span>'} <span class="oneLine">${escHtml(fmtSummaryLine(f))}</span></summary>
+   ${fmtSummaryHTML(f)}
+   <button type="button" class="big ${done?"sub":""}" onclick="openFmtWizard('${f}','setup')">${done?"重新逐項設定（點開修改）":"逐項設定規則"}：${escHtml(name)} →</button></details>`;}).join("")
+  :`<p><small>勾選上方任一遊戲，就會立刻跳出該遊戲的逐項規則設定，逐項選完、確認摘要才算完成。</small></p>`;
+ renderWizard();
  saveDraft();
  $("saveSeg").innerHTML=[["none","不保留（預設）"],["local","留本機"],["download","下載備份"]].map(([v,n])=>
   `<button class="${state.saveMode===v?"on":""}" onclick="state.saveMode='${v}';renderSetup()">${n}</button>`).join("");
@@ -4315,18 +4504,20 @@ function fmtConfigToggled(f,el){ // 一次只展開一個賽制設定：該遊�
    if(d!==el&&d.open){d.open=false;relabel(d);}});}
  else if(openFmtConfig===f)openFmtConfig=null;
  relabel(el);saveDraft();}
-function renderSetupAnchored(){ // 設定欄位變更後重繪：展開中的設定不收起，標題位置不跳頁
- const sel=openFmtConfig?'#formatConfigs > details[data-fmt="'+openFmtConfig+'"] > summary':null;
+function renderSetupAnchored(){ // 設定欄位變更後重繪：逐項精靈開著時不跳頁；否則錨定最近完成的設定卡
+ if(fmtWizard){renderSetup();return;}
+ const sel=openFmtConfig?'#formatConfigs > [data-fmt-card="'+openFmtConfig+'"]':null;
  const before=sel?document.querySelector(sel):null;
  const top=(before&&before.getBoundingClientRect().height)?before.getBoundingClientRect().top:null;
  renderSetup();
  if(top!=null){const after=document.querySelector(sel);
   if(after)window.scrollBy(0,after.getBoundingClientRect().top-top);}}
 function toggleTeamInConfig(i){state.players[i].team=state.players[i].team==="A"?"B":"A";
- renderSetupAnchored();renderScore();}
+ renderSetupAnchored();renderScore();renderResults();}
 function toggleFormat(k,on){const r=toggleFormatSelection(state.formats,k,on);
  state.formats=r.formats;state.fmtMsg="";
  if(!on&&openFmtConfig===k)openFmtConfig=null;
+ if(!on){fmtConfigured.delete(k);if(fmtWizard&&fmtWizard.f===k)fmtWizard=null;}
  if(!on&&openResultGame===k)openResultGame=null;
  // 抓鳥預設金額開（或先前開過金額）：金額已滿3種時賽制照樣加入，只把金額先關閉
  if(on&&moneyFormats(state).includes(k)&&!effectiveMoneyFormats(state).includes(k)){
@@ -4334,18 +4525,27 @@ function toggleFormat(k,on){const r=toggleFormatSelection(state.formats,k,on);
    const name=(FORMATS.find(x=>x[0]===k)||[])[1]||k;
    state.fmtMsg=`金額遊戲最多3種，請先關閉一種；「${name}」已加入賽制，金額先關閉。`;
    toast(state.fmtMsg);}
- renderSetup();}
-function setFmtOpt(f,k,v){
+ renderSetup();
+ if(on)openFmtWizard(k,"setup");} // 勾選遊戲當下同步跳出該遊戲逐項設定，不用另外找設定
+function applyFmtOpt(f,k,v){ // 只套用不重繪；金額上限擋下回傳false
  if(k==="money"&&v==="on"&&!canEnableMoney(state,f)){
-   state.fmtMsg="金額遊戲最多3種，請先關閉一種";toast(state.fmtMsg);renderSetupAnchored();return;}
+   state.fmtMsg="金額遊戲最多3種，請先關閉一種";toast(state.fmtMsg);return false;}
  if(k==="money")state.fmtMsg="";
  state.fmtOpt[f]={...(state.fmtOpt[f]||{}),[k]:v};
  if(f==="vegas"&&k==="moneyMode")state.fmtOpt[f].vegasSettle=v==="hole"?"match":"points";
  if(f==="vegas"&&k==="vegasSettle")state.fmtOpt[f].moneyMode=v==="match"?"hole":"point";
  if(f==="peoria"&&(k==="peoriaDraw"||k==="peoriaMode"))sealHidden(); // 抽法/方式變更重新密封抽選
- renderSetupAnchored();renderScore();if(f==="peoria")renderResults();}
+ return true;}
+function setFmtOpt(f,k,v){
+ if(!applyFmtOpt(f,k,v)){renderSetupAnchored();return;}
+ renderSetupAnchored();renderScore();renderResults();} // 結果頁修正規則即時重算
 function collect(){const custom=cleanNameText($("course").value);if(custom)state.course=custom;state.date=$("date").value;}
-function startGame(){collect();showTab("score");renderScore();}
+function startGame(){collect();
+ const pending=state.formats.filter(f=>!fmtConfigured.has(f));
+ const go=()=>{showTab("score");renderScore();};
+ if(pending.length){ask(`尚有 ${pending.length} 個遊戲未逐項設定規則（${pending.map(fmtName).join("、")}），目前將用預設值。要先逐項設定，還是直接開始？`,
+   go,"直接開始（用預設）","先逐項設定",()=>openFmtWizard(pending[0],"setup"));return;}
+ go();}
 function moveHole(d){state.hole=Math.min(state.pars.length-1,Math.max(0,state.hole+d));renderScore();}
 function setScore(pi,v){state.scores[pi][state.hole]=v==null||v===""?null:Math.max(1,+v);renderScore();}
 function teamAdjustHTML(){
@@ -4513,13 +4713,18 @@ function renderResults(){
  const res=computeAll(state);
  if(openResultGame&&!res.some(r=>r.key===openResultGame))openResultGame=null;
  $("results").innerHTML=scorecardHTML()+(res.length?settlementTableHTML(res)+
-  `<h4 style="margin:14px 0 6px">各遊戲結果（收折，點開才看）</h4>`+res.map(r=>{
+  `<h4 style="margin:14px 0 6px">各遊戲結果（收折，點開才看）</h4>
+  <p style="margin:4px 0"><small>發現前面規則設定錯誤？點下方任一遊戲即可回去逐項修正，修正後結果即時重算，不必重開局。</small></p>
+  <div class="fixRuleRow">${res.map(r=>`<button type="button" onclick="openFmtWizard('${r.key}','result')">修正「${escHtml(fmtName(r.key))}」規則</button>`).join("")}</div>`+res.map(r=>{
   let money="";
   if(r.opt.money==="on"&&r.points){const s=settleMoneyFor(r.key,r.points,moneyUnit(r.opt,r.key),+r.opt.cap||0,r.opt.remainder,state,r.opt);
    money=`<p>金額（${moneyModeOf(r.opt,r.key)==="hole"?"每洞":"每分"}${moneyUnit(r.opt,r.key)}元）：${state.players.map((p,i)=>`${escHtml(p.name)} 原始${s.raw[i]}→實結${s.final[i]}`).join("；")}<br>
    <br>${escHtml(s.note)}<br><span class="${s.zeroSum===0?"ok":"warn"}">零和檢查：${s.zeroSum===0?"通過":"玩家合計 "+s.zeroSum+"，封頂剩餘 "+s.excess+" 依設定處理"}</span></p>`;}
   const open=openResultGame===r.key;
-  return `<details data-result="${r.key}" ${open?"open":""} ontoggle="resultGameToggled('${r.key}',this)"><summary>${escHtml(r.title)}（${open?"看結果中，點按收起":"點開看結果"}）</summary>${r.key==="peoria"?peoriaBoxHTML(true):""}<pre>${escHtml(r.lines.join("\n"))}</pre>${formatUsesHandicap(r.key,r.opt,state)?`<details><summary>讓桿洞清單</summary><pre>${escHtml(handicapDetail(state,r.key).join("\n"))}</pre></details>`:""}${money}
+  return `<details data-result="${r.key}" ${open?"open":""} ontoggle="resultGameToggled('${r.key}',this)"><summary>${escHtml(r.title)}（${open?"看結果中，點按收起":"點開看結果"}）</summary>
+  <details><summary>目前規則設定（整體摘要）</summary>${fmtSummaryHTML(r.key)}</details>
+  <button type="button" class="big sub" onclick="openFmtWizard('${r.key}','result')">修正「${escHtml(fmtName(r.key))}」規則設定（逐項，改完即時重算）</button>
+  ${r.key==="peoria"?peoriaBoxHTML(true):""}<pre>${escHtml(r.lines.join("\n"))}</pre>${formatUsesHandicap(r.key,r.opt,state)?`<details><summary>讓桿洞清單</summary><pre>${escHtml(handicapDetail(state,r.key).join("\n"))}</pre></details>`:""}${money}
   ${holeBreakdownInResultHTML(r)}
   <details><summary>驗算明細</summary><pre>${escHtml(r.detail.join("\n"))}</pre></details></details>`;}).join("")
   :"<p>尚未勾選賽制，請回開局勾選。</p>");
