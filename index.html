@@ -390,7 +390,7 @@ allpairs:"玩法：四人互抓，一鍵全員兩兩互比——4人共6組一�
 skins:"玩法：逐洞最低淨桿獨贏者得該洞分。平手：依設定累積carry到下一洞或作廢，carry可設上限（超過部分作廢）；小鳥加成可切雙倍。結束carry殘值依設定作廢、平分領先者、平分最後一洞並列最低者，或全員平分。 例：第1洞三人同為最低4桿平手carry；第2洞甲獨贏最低3桿，得累積2分。",
 vegas:"玩法：2對2，每隊兩人淨桿小者在十位、大者在個位組成兩位數（如4、5→45），兩隊數字差為分數，數字小者贏，贏隊兩人各得差分一半、輸隊各扣一半（個人累計、零和）。單人上限9桿。分隊方式（規則設定可切）：固定分隊全場同組；拉斯輪替（預設）第1洞用開局分隊，第2洞起依前一洞四人桿數排名（依計分設定用淨桿或總桿）第1名＋第4名同組、第2名＋第3名同組，桿數相同順序不變（依前洞排名順序）。特殊：小鳥反轉（可切）——對方有鳥時本隊數字十位個位對調（如45→54），雙鳥抵銷。 例：A隊淨桿4、5組45，B隊3、6組36，B隊贏9分。若B隊有人抓鳥且開反轉，A隊45反轉54，B贏18分。輪替例：第1洞甲3、乙4、丙5、丁6桿，排名甲乙丙丁，第2洞甲＋丁同組、乙＋丙同組。計分可切全差（兩位數全差）或只算十位（TinTin式：只比十位數差，平手carry倍數翻倍、可設倍數上限，自訂約定）；老鷹可切×2（單方老鷹該洞差分加倍、雙老鷹抵銷）；10桿以上可切上限9或大數在前（如4與10組104）。結算方式可切：依分數差結算（差幾分算幾分×每分金額）；比洞結算（一洞固定金額，數字小者贏洞，贏隊兩人各得每洞金額、輸隊各付，平洞不算或carry累積可切，每洞金額可設）。",
 bestball:"玩法：2對2四球賽，每人打自己的球，先各自算淨桿，再取隊內最佳一顆逐洞比洞，預設差點差讓桿。提前結束即凍結，結束後洞不計。 例：某洞A隊兩人淨桿4、6取4，B隊5、5取5，A隊贏該洞。",
-sixes:"玩法：666團體賽（Sixes），限4人18洞。依規則設定的配對順序（順序1、2、3、4可調，預設球員1、2、3、4）分三段換搭檔：第1段1-6洞 順序1+2 對 3+4；第2段7-12洞 順序1+3 對 2+4；第3段13-18洞 順序1+4 對 2+3，三段剛好每人與其他三人各搭檔一次。每洞先各自算淨桿（預設差點差讓桿，可切全差點/不讓/總桿），取隊內最佳一顆（四球）為該隊該洞成績。每段判定可選：比洞＝該段贏洞多者贏段；比桿＝該段隊伍最佳球合計桿數少者贏段；平段不計分。個人積分：贏段隊每人+1分、輸段隊每人−1分，三段合計個人積分零和。金額可選每段（贏段隊每人得每段金額、輸段隊每人付，預設每段100元）或每洞（逐洞贏洞隊每人得每洞金額、輸洞隊每人付，平洞不算，預設每洞100元）。 例：順序甲乙丙丁，第1段甲+乙對丙+丁比洞4比2，甲乙各+1分、丙丁各−1分；三段打完每人積分介於+3到−3、合計0。",
+sixes:"玩法：666團體賽（Sixes），限4人18洞。依規則設定的配對順序（順序1、2、3、4可調，預設球員1、2、3、4）分三段換搭檔：第1段1-6洞 順序1+2 對 3+4；第2段7-12洞 順序1+3 對 2+4；第3段13-18洞 順序1+4 對 2+3，三段剛好每人與其他三人各搭檔一次。每洞先各自算淨桿（預設差點差讓桿，可切全差點/不讓/總桿），再依「666比球方式」三選一比較兩隊（「高」指成績高＝桿數低、「低」指成績低＝桿數高）：①只比高（預設，現行最佳球）＝兩隊最低桿數互比（高高比），桿少者得1分；②只比低＝兩隊最高桿數互比（低低比），桿少者得1分；③高低都比＝高高比（最低桿互比）＋低低比（最高桿互比）各1分，每洞最多2分，兩邊可各贏一邊抵銷。每段判定可選：比洞＝該段贏分多者贏段（只比高/只比低每洞1分、高低都比每洞高、低各1分）；比桿＝該段所選比球合計桿數少者贏段（高低都比＝最低桿合計＋最高桿合計）；平段不計分。個人積分：贏段隊每人+1分、輸段隊每人−1分，三段合計個人積分零和。金額可選每段（贏段隊每人得每段金額、輸段隊每人付，預設每段100元）或每洞（依比球方式逐洞結算：只比高/只比低贏隊每人得每洞金額；高低都比高、低各結算一次、各1分×每洞金額，贏兩邊得2倍、各贏一邊抵銷，平手不算，預設每洞100元）。某人該洞缺桿時：高球（最低桿）以隊內已打者計，低球（最高桿）因缺桿無法判定該邊不計。 例：某洞甲乙淨桿4、6（高4低6），丙丁5、5（高5低5）：只比高甲乙贏、只比低丙丁贏、高低都比各得1分抵銷。三段打完每人積分介於+3到−3、合計0。",
 scramble:"玩法：隊伍賽，全隊每桿選最佳落點再從該處打，逐洞只記隊伍成績（在記分頁下方隊伍表輸入）。總桿少者勝。 例：四人開球選最遠落點，全隊從該處打第二桿，該洞隊伍5桿就記5。",
 peoria:"玩法：隱藏洞兩種方式——①隨機抽取（預設）：賽前密封隨機抽隱藏洞（預設12洞，數量可調；抽法可切新新貝利亞完全隨機、或新貝利亞各帕型各排除2洞剩12洞），結算時公布抽中洞供稽核。②指定洞：配合主辦機關宣布的指定洞，結算時照主辦公布洞號輸入（輸入洞號清單如2,5,7…或勾選洞號，數量自動計算，並可設定指定洞數量核對一致），結果頁也可改，即時重算。賽後推算臨時差點=(隱藏洞合計×全場洞數÷隱藏洞數−總帕)×80%（12/18洞即×1.5），保留一位小數、上限30、下限0；隱藏洞單洞上限帕+2。淨桿=總桿−臨時差點，少者勝；同分先比臨時差點少者，再往回比階梯。 例：12隱藏洞合計60、總帕72，臨時差點=(60×1.5−72)×80%=14.4；總桿90淨75.6。",
 olympic:"兩種模式：①真金銀銅鐵推桿獎牌（預設）：逐洞在記分區點選獎牌得主——鑽石5分、金4分、銀3分、銅2分、鐵1分（推桿距離門檻賽前自訂約定），每面獎牌可無人得；互比點數零和（得主向每位其他球員各贏該分）。②逐洞名次分變體（自訂約定）：逐洞依淨桿名次給分第1名4分、第2名3分、第3名2分、第4名1分，並列同獎、下一名跳級。 例（真模式）：甲得金牌4分、乙得銅牌2分，四人局甲淨得4×3−2=10分、乙淨得2×3−4=2分、其餘各−6分，合計零和。",
@@ -428,7 +428,8 @@ olympicMode:["金銀銅鐵模式",[["true","真金銀銅鐵推桿獎牌"],["rank
 nassauMode:["Nassau判定",[["match","比洞"],["stroke","比總桿"]]],
 nassauWeight:["三盤權重",[["111","1/1/1"],["112","1/1/2（全場2分）"]]],
 duelMode:["判定",[["match","比洞（逐洞勝負，提前結束凍結）"],["stroke","比桿（淨桿合計差幾桿計幾分）"]]],
-sixesMode:["666每段判定",[["match","比洞（贏洞多者贏段）"],["stroke","比桿（最佳球合計少者贏段）"]]],
+sixesBall:["666比球方式",[["best","只比高（兩隊最低桿互比）"],["worst","只比低（兩隊最高桿互比）"],["both","高低都比（高高比＋低低比，各1分）"]]],
+sixesMode:["666每段判定",[["match","比洞（贏分多者贏段）"],["stroke","比桿（所選比球合計少者贏段）"]]],
 skinsCarryCap:["carry上限",[["0","無上限"],["2","上限2分"],["3","上限3分"],["4","上限4分"]]],
 vegasScoreMode:["拉斯計分",[["fullDiff","全差"],["tensOnly","只算十位（TinTin式）"]]],
 vegasCarryCap:["平手carry倍數上限",[["1","×1不累積"],["2","上限×2"],["4","上限×4"],["8","上限×8"]]],
@@ -446,7 +447,7 @@ allpairs:["duelMode","scoring",...HCP_OPTS,"capMode","money","moneyMode","remain
 skins:["scoring",...HCP_OPTS,"carry","skinsCarryCap","residual","birdieBonus","segment","capMode","money","moneyMode","remainder"],
 vegas:["vegasMatchCarry","vegasTeamMode","vegasScoreMode","vegasCarryCap","vegasEagle","vegasTenPlus","scoring",...HCP_OPTS,"birdieBonus","capMode","money","moneyMode","remainder"],
 bestball:[...HCP_OPTS,"capMode","money","moneyMode","remainder"],
-sixes:["sixesMode","scoring",...HCP_OPTS,"capMode","money","moneyMode","remainder"],
+sixes:["sixesBall","sixesMode","scoring",...HCP_OPTS,"capMode","money","moneyMode","remainder"],
 scramble:["segment","tie","money","moneyMode","remainder"],
 peoria:["peoriaMode","peoriaDraw","tie","money","moneyMode","remainder"],
 olympic:["olympicMode","scoring",...HCP_OPTS,"segment","capMode","money","moneyMode","remainder"],
@@ -454,7 +455,7 @@ birdie:["birdieBase","birdieScheme","scoring",...HCP_OPTS,"segment","money","mon
 const DEFAULT_FORMAT_OPT={scoring:"net",handicapMode:"full",handicapAlloc:"fullSI",splitOdd:"front",
 carry:"on",residual:"void",birdieBonus:"none",capMode:"none",segment:"all",money:"off",moneyMode:"point",
 perPoint:100,perHole:100,cap:0,remainder:"proportional",tie:"tie",birdieBase:"birdie",birdieScheme:"standard",vegasTeamMode:"fixed",pairs:[[0,1]],
-sixesMode:"match",sixesOrder:[0,1,2,3],duelMode:"match",hero:0,peoriaMode:"random",peoriaDraw:"newNew",peoriaCount:12,designatedHoles:[],designatedCount:12,olympicMode:"true",nassauMode:"match",nassauWeight:"111",skinsCarryCap:"0",
+sixesBall:"best",sixesMode:"match",sixesOrder:[0,1,2,3],duelMode:"match",hero:0,peoriaMode:"random",peoriaDraw:"newNew",peoriaCount:12,designatedHoles:[],designatedCount:12,olympicMode:"true",nassauMode:"match",nassauWeight:"111",skinsCarryCap:"0",
 vegasScoreMode:"fullDiff",vegasCarryCap:"4",vegasEagle:"off",vegasTenPlus:"cap9",vegasSettle:"points",vegasMatchCarry:"off"};
 function defaultFmtOpt(f){const o={...DEFAULT_FORMAT_OPT};
  // 協會修正：Stableford/淨桿預設全差點；差點差只作比洞/Nassau/四球/666預設
@@ -719,8 +720,17 @@ function duelCalc(state,opt,key){opt=opt||optFor(state,key);
   return{pairs,pts,pairResults,detail};}
 // 666團體賽（Sixes）：4人18洞，配對順序 sixesOrder=[a,b,c,d]（可調，預設球員順序）
 // 第1段1-6洞 a+b vs c+d；第2段7-12洞 a+c vs b+d；第3段13-18洞 a+d vs b+c。
-// 每洞隊伍成績=隊內最佳淨桿（四球）；每段比洞（贏洞多者贏段）或比桿（最佳球合計少者贏段）。
-// 個人積分：贏段隊每人+1、輸段隊每人-1、平段0，合計零和；逐洞洞分同理供每洞金額。
+// 比球方式 sixesBall（Yang確認用語：「高」=成績高=桿數低、「低」=成績低=桿數高）：
+//   best 只比高=兩隊最低桿互比（高高比，現行最佳球，預設）；
+//   worst 只比低=兩隊最高桿互比（低低比）；
+//   both 高低都比=高高比+低低比各1分（每洞最多2分，可各贏一邊抵銷）。
+// 每段比洞（贏分多者贏段）或比桿（所選比球合計少者贏段；both=最低合計+最高合計）。
+// 個人積分：贏段隊每人+1、輸段隊每人-1、平段0，合計零和；逐洞洞分同理供每洞金額（both每邊1分）。
+// 缺桿：高球（最低桿）以隊內已打者計；低球（最高桿）需隊內兩人都有桿才判定，否則該邊不計。
+const SIXES_BALL_LABEL={best:"只比高（兩隊最低桿互比）",worst:"只比低（兩隊最高桿互比）",
+ both:"高低都比（高高比＋低低比，各1分）"};
+function sixesBallOf(opt){const b=opt&&opt.sixesBall;
+ return (b==="worst"||b==="both")?b:"best";}
 function normalizeSixesOrder(raw,n){
   const out=[];const seen=new Set();
   if(Array.isArray(raw))for(const v of raw){const i=Math.round(+v);
@@ -735,32 +745,60 @@ function sixesSegments(order){
 function sixesCalc(data,state,opt){opt=opt||optFor(state,"sixes");
   const n=state.players.length,total=state.pars.length;
   const order=normalizeSixesOrder(opt.sixesOrder,n);
+  const ball=sixesBallOf(opt);
   const pts=state.players.map(()=>0);
   const holePts=state.pars.map(()=>state.players.map(()=>0));
-  const holeTeamBest=state.pars.map(()=>null); // [隊0最佳,隊1最佳]（依該段組隊）
+  const holeTeamBest=state.pars.map(()=>null); // [隊0最低桿,隊1最低桿]（高球，依該段組隊）
+  const holeTeamWorst=state.pars.map(()=>null); // [隊0最高桿,隊1最高桿]（低球；隊內缺桿為null）
   const detail=[];const segResults=[];
   if(n!==4||total!==18){
     detail.push(`666團體賽需4人18洞（目前${n}人${total}洞），本賽制不計分，請調整人數/洞數後再算。`);
-    return{pts,holePts,holeTeamBest,segResults,detail,order,valid:false};}
+    return{pts,holePts,holeTeamBest,holeTeamWorst,segResults,detail,order,ball,valid:false};}
   const nm=i=>state.players[i].name;
   const teamLabel=t=>t.map(nm).join("+");
+  detail.push(`比球方式：${SIXES_BALL_LABEL[ball]}`);
   detail.push(`配對順序：${order.map((pi,i)=>`順序${i+1}=${nm(pi)}`).join("、")}（規則設定可調）`);
   sixesSegments(order).forEach(seg=>{
-    let holeWins=[0,0],sums=[0,0],played=0;
+    let holeWins=[0,0],bestWins=[0,0],worstWins=[0,0];
+    let sums=[0,0],bestSums=[0,0],worstSums=[0,0],played=0;
     seg.holes.forEach(h=>{
-      const best=seg.teams.map(t=>{const vs=t.map(pi=>data[pi][h].net).filter(v=>v!=null);
-        return vs.length?Math.min(...vs):null;});
-      holeTeamBest[h]=best;
-      if(best[0]==null||best[1]==null){
-        detail.push(`第${h+1}洞 ${teamLabel(seg.teams[0])}最佳 ${best[0]??"—"} vs ${teamLabel(seg.teams[1])}最佳 ${best[1]??"—"}（未完成，不計）`);
+      const teamVals=seg.teams.map(t=>t.map(pi=>data[pi][h].net));
+      const best=teamVals.map(vs=>{const v=vs.filter(x=>x!=null);
+        return v.length?Math.min(...v):null;});
+      const worst=teamVals.map(vs=>vs.every(x=>x!=null)?Math.max(...vs):null);
+      holeTeamBest[h]=best;holeTeamWorst[h]=worst;
+      // 本洞要比的邊：best=高球（最低）、worst=低球（最高）、both=兩邊各1分
+      const sides=[];
+      if(ball!=="worst")sides.push({key:"best",label:"高球（最低桿）",short:"高",vals:best,wins:bestWins,sums:bestSums});
+      if(ball!=="best")sides.push({key:"worst",label:"低球（最高桿）",short:"低",vals:worst,wins:worstWins,sums:worstSums});
+      const counted=sides.filter(sd=>sd.vals[0]!=null&&sd.vals[1]!=null);
+      if(!counted.length){
+        const show=sd=>`${teamLabel(seg.teams[0])}${sd.short}${sd.vals[0]??"—"} vs ${teamLabel(seg.teams[1])}${sd.short}${sd.vals[1]??"—"}`;
+        detail.push(`第${h+1}洞 ${sides.map(show).join("；")}（未完成，不計）`);
         return;}
-      played++;sums[0]+=best[0];sums[1]+=best[1];
-      let winTxt="平洞";
-      if(best[0]!==best[1]){const w=best[0]<best[1]?0:1;holeWins[w]++;
+      played++;
+      const parts=[];let holeScore=[0,0];
+      sides.forEach(sd=>{
+        if(sd.vals[0]==null||sd.vals[1]==null){
+          parts.push(`${sd.label} ${teamLabel(seg.teams[0])} ${sd.vals[0]??"—"} vs ${teamLabel(seg.teams[1])} ${sd.vals[1]??"—"}（缺桿，該邊不計）`);
+          return;}
+        sd.sums[0]+=sd.vals[0];sd.sums[1]+=sd.vals[1];
+        sums[0]+=sd.vals[0];sums[1]+=sd.vals[1];
+        if(sd.vals[0]===sd.vals[1]){
+          parts.push(ball==="both"
+            ?`${sd.short} ${teamLabel(seg.teams[0])} ${sd.vals[0]} vs ${teamLabel(seg.teams[1])} ${sd.vals[1]}平手`
+            :`${teamLabel(seg.teams[0])}${sd.label} ${sd.vals[0]} vs ${teamLabel(seg.teams[1])}${sd.label} ${sd.vals[1]}，平洞`);
+          return;}
+        const w=sd.vals[0]<sd.vals[1]?0:1;
+        sd.wins[w]++;holeWins[w]++;holeScore[w]++;
         seg.teams[w].forEach(pi=>holePts[h][pi]+=1);
         seg.teams[1-w].forEach(pi=>holePts[h][pi]-=1);
-        winTxt=`${teamLabel(seg.teams[w])}贏洞`;}
-      detail.push(`第${h+1}洞 ${teamLabel(seg.teams[0])}最佳 ${best[0]} vs ${teamLabel(seg.teams[1])}最佳 ${best[1]}，${winTxt}`);});
+        parts.push(ball==="both"
+          ?`${sd.short} ${teamLabel(seg.teams[0])} ${sd.vals[0]} vs ${teamLabel(seg.teams[1])} ${sd.vals[1]}，${teamLabel(seg.teams[w])}得${sd.short}1分`
+          :`${teamLabel(seg.teams[0])}${sd.label} ${sd.vals[0]} vs ${teamLabel(seg.teams[1])}${sd.label} ${sd.vals[1]}，${teamLabel(seg.teams[w])}贏${sd.short}球1分`);});
+      const netTxt=holeScore[0]===holeScore[1]?"平手抵銷0分"
+        :`${teamLabel(seg.teams[holeScore[0]>holeScore[1]?0:1])}淨贏${Math.abs(holeScore[0]-holeScore[1])}分`;
+      detail.push(`第${h+1}洞 ${parts.join("；")}${ball==="both"?`（本洞 ${teamLabel(seg.teams[0])} ${holeScore[0]}分 vs ${teamLabel(seg.teams[1])} ${holeScore[1]}分，${netTxt}）`:""}`);});
     let winner=null;
     if(played>0){
       if(opt.sixesMode==="stroke")winner=sums[0]<sums[1]?0:sums[1]<sums[0]?1:null;
@@ -768,14 +806,18 @@ function sixesCalc(data,state,opt){opt=opt||optFor(state,"sixes");
     if(winner!=null){seg.teams[winner].forEach(pi=>pts[pi]+=1);
       seg.teams[1-winner].forEach(pi=>pts[pi]-=1);}
     const desc=opt.sixesMode==="stroke"
-      ?`最佳球合計 ${teamLabel(seg.teams[0])} ${sums[0]}桿 vs ${teamLabel(seg.teams[1])} ${sums[1]}桿（已打${played}洞）`
-      :`贏洞 ${teamLabel(seg.teams[0])} ${holeWins[0]}洞 vs ${teamLabel(seg.teams[1])} ${holeWins[1]}洞（已打${played}洞）`;
-    segResults.push({...seg,winner,holeWins,sums,played,desc});
-    detail.push(`${seg.label} ${teamLabel(seg.teams[0])} vs ${teamLabel(seg.teams[1])}（${opt.sixesMode==="stroke"?"比桿":"比洞"}）：${desc}，${winner==null?(played?"平段，不計分":"未打，不計分"):`${teamLabel(seg.teams[winner])}贏段，每人+1分、對手每人−1分`}`);});
+      ?(ball==="both"
+        ?`高+低合計 ${teamLabel(seg.teams[0])} 高${bestSums[0]}+低${worstSums[0]}=${sums[0]}桿 vs ${teamLabel(seg.teams[1])} 高${bestSums[1]}+低${worstSums[1]}=${sums[1]}桿（已打${played}洞）`
+        :`${ball==="worst"?"低球（最高桿）":"高球（最低桿）"}合計 ${teamLabel(seg.teams[0])} ${sums[0]}桿 vs ${teamLabel(seg.teams[1])} ${sums[1]}桿（已打${played}洞）`)
+      :(ball==="both"
+        ?`贏分 ${teamLabel(seg.teams[0])} 高${bestWins[0]}+低${worstWins[0]}=${holeWins[0]}分 vs ${teamLabel(seg.teams[1])} 高${bestWins[1]}+低${worstWins[1]}=${holeWins[1]}分（每洞高、低各1分，已打${played}洞）`
+        :`贏洞 ${teamLabel(seg.teams[0])} ${holeWins[0]}洞 vs ${teamLabel(seg.teams[1])} ${holeWins[1]}洞（已打${played}洞）`);
+    segResults.push({...seg,winner,holeWins,bestWins,worstWins,sums,bestSums,worstSums,played,ball,desc});
+    detail.push(`${seg.label} ${teamLabel(seg.teams[0])} vs ${teamLabel(seg.teams[1])}（${SIXES_BALL_LABEL[ball]}・${opt.sixesMode==="stroke"?"比桿":"比洞"}）：${desc}，${winner==null?(played?"平段，不計分":"未打，不計分"):`${teamLabel(seg.teams[winner])}贏段，每人+1分、對手每人−1分`}`);});
   detail.push(`個人積分（贏段+1/輸段−1）：${state.players.map((p,i)=>`${p.name} ${pts[i]>0?"+":""}${pts[i]}分`).join("、")}，合計${pts.reduce((a,b)=>a+b,0)}（零和）`);
   const holeNet=state.players.map((_,pi)=>holePts.reduce((sum,row)=>sum+row[pi],0));
-  detail.push(`逐洞淨贏洞（每洞金額用）：${state.players.map((p,i)=>`${p.name} ${holeNet[i]>0?"+":""}${holeNet[i]}洞`).join("、")}，合計${holeNet.reduce((a,b)=>a+b,0)}（零和）`);
-  return{pts,holePts,holeTeamBest,segResults,detail,order,valid:true};}
+  detail.push(`逐洞淨贏分（每洞金額用${ball==="both"?"，高、低各1分":""}）：${state.players.map((p,i)=>`${p.name} ${holeNet[i]>0?"+":""}${holeNet[i]}分`).join("、")}，合計${holeNet.reduce((a,b)=>a+b,0)}（零和）`);
+  return{pts,holePts,holeTeamBest,holeTeamWorst,segResults,detail,order,ball,valid:true};}
 function segHoles(seg,total=18){ const half=Math.floor(total/2); if(seg==="front")return[...Array(half).keys()]; if(seg==="back")return[...Array(total-half).keys()].map(i=>i+half); return[...Array(total).keys()]; }
 function sumHoles(data,pi,holes,key){let s=0,n=0;holes.forEach(h=>{const v=data[pi][h][key];if(v!=null){s+=v;n++;}});return{sum:s,played:n};}
 function stablefordPts(net,par){ if(net==null)return 0; const d=par-net; return Math.max(0,2+d); } // eagle4 birdie3 par2 bogey1
@@ -1048,7 +1090,7 @@ const MONEY_HOLE_DESC={
  skins:"每洞勝負固定金額：獨贏該洞者向每位其他球員各收每洞金額（carry/小鳥加成依設定乘倍數），並列最低無人贏洞不收付",
  vegas:"每洞勝負固定金額：拉斯數字小者贏洞，贏隊每人得每洞金額、輸隊每人付，平洞依carry設定，不看數字差多少",
  bestball:"每洞勝負固定金額：隊伍最佳球贏洞，贏隊每人得每洞金額、輸隊每人付，平洞不算（提前結束後洞不計）",
- sixes:"每洞勝負固定金額：該洞隊伍最佳球贏洞，贏隊每人得每洞金額、輸隊每人付，平洞不算（搭檔每6洞輪換，不看該段勝負）",
+ sixes:"每洞勝負固定金額，依666比球方式逐洞結算：只比高＝兩隊最低桿互比、只比低＝兩隊最高桿互比，贏隊每人得每洞金額、輸隊每人付，平手不算；高低都比＝高高比（最低互比）與低低比（最高互比）各結算一次、各1分×每洞金額，贏兩邊得2倍、各贏一邊抵銷（搭檔每6洞輪換，不看該段勝負）",
  scramble:"每洞勝負固定金額：隊伍桿數少者贏洞，贏隊每人得每洞金額、輸隊每人付（人數不等時贏隊平分輸隊總額），平洞不算",
  peoria:"每洞逐人比總桿勝負：桿少者向每位桿多者各收每洞金額，平手不收付（臨時差點只計排名，不計每洞金額）",
  olympic:"每洞逐人比獎牌/名次分勝負：分高者向每位分低者各收每洞金額，平手不收付，不看差幾分",
@@ -1335,15 +1377,22 @@ function holeBreakdown(state,result){
     r.segResults.forEach(seg=>{
       if(seg.winner==null)return;
       const w=seg.winner;
-      let alloc=seg.holes.filter(h=>{const b=r.holeTeamBest[h];
-          return b&&b[0]!=null&&b[1]!=null&&b[w]<b[1-w];})
-        .map(h=>({h,basis:opt.sixesMode==="stroke"?(r.holeTeamBest[h][1-w]-r.holeTeamBest[h][w]):1}));
+      // 依比球方式取該洞要比的邊（高=最低桿holeTeamBest、低=最高桿holeTeamWorst）
+      const sidesOf=h=>{const out=[];
+        if(r.ball!=="worst")out.push(r.holeTeamBest[h]);
+        if(r.ball!=="best")out.push(r.holeTeamWorst[h]);
+        return out.filter(v=>v&&v[0]!=null&&v[1]!=null);};
+      let alloc=seg.holes.map(h=>{const sides=sidesOf(h);
+          const basis=opt.sixesMode==="stroke"
+            ?sides.reduce((sum,v)=>sum+(v[1-w]-v[w]),0)
+            :sides.reduce((sum,v)=>sum+(v[w]<v[1-w]?1:v[w]>v[1-w]?-1:0),0);
+          return{h,basis};}).filter(x=>x.basis>0);
       if(!alloc.length)alloc=seg.holes.map(h=>({h,basis:1}));
       const basisSum=alloc.reduce((sum,x)=>sum+x.basis,0);
       alloc.forEach(x=>{const v=x.basis/basisSum;
         seg.teams[w].forEach(pi=>raw[x.h][pi]+=v);
         seg.teams[1-w].forEach(pi=>raw[x.h][pi]-=v);});});
-    note=r.valid?"666段分攤到該段勝洞（比洞均攤、比桿依勝桿差比例），僅供逐洞對照，合計＝個人積分（贏段+1/輸段−1）。":"666團體賽需4人18洞，目前不計分。";
+    note=r.valid?`666段分攤到該段勝洞（${SIXES_BALL_LABEL[r.ball]}；比洞依該洞淨贏分、比桿依勝桿差比例），僅供逐洞對照，合計＝個人積分（贏段+1/輸段−1）。`:"666團體賽需4人18洞，目前不計分。";
   }else if(key==="scramble"){
     segHolesList.forEach(h=>state.players.forEach((pp,pi)=>raw[h][pi]=-(((state.scramble[pp.team]||[])[h])||0)));
     note="每格原始為所屬隊伍該洞桿數，結算分＝全員平均−本人隊伍桿數。";
@@ -1626,9 +1675,9 @@ function computeAll(state){
       const holeNet=state.players.map((_,pi)=>r.holePts.reduce((sum,row)=>sum+row[pi],0));
       const lines=r.valid?[...segLines,...rank,
         ...(opt.money==="on"&&moneyModeOf(opt,"sixes")==="hole"
-          ?[`逐洞淨贏洞（每洞結算）：${names.map((n,i)=>`${n} ${holeNet[i]>0?"+":""}${holeNet[i]}洞`).join("、")}`]:[])]
+          ?[`逐洞淨贏分（每洞結算${r.ball==="both"?"，高、低各1分":""}）：${names.map((n,i)=>`${n} ${holeNet[i]>0?"+":""}${holeNet[i]}分`).join("、")}`]:[])]
         :r.detail.slice();
-      push(f,`666團體賽（${opt.sixesMode==="stroke"?"每段比桿":"每段比洞"}・${moneyModeOf(opt,"sixes")==="hole"?"每洞結算":"每段結算"}）`,
+      push(f,`666團體賽（${SIXES_BALL_LABEL[r.ball]}・${opt.sixesMode==="stroke"?"每段比桿":"每段比洞"}・${moneyModeOf(opt,"sixes")==="hole"?"每洞結算":"每段結算"}）`,
         lines,r.detail,r.pts);}
     if(f==="scramble"){
       const base=["A","B"].map(t=>({name:t+"隊",value:(state.scramble[t]||[]).reduce((s,v)=>s+(+v||0),0),
@@ -1865,7 +1914,7 @@ function normalizeDraftState(s){
     s.fmtOpt[f]={...cur,duelMode:cur.duelMode==="stroke"?"stroke":"match",
       hero:Math.min(Math.max(0,Math.round(+cur.hero)||0),Math.max(0,s.players.length-1))};});
   {const cur=s.fmtOpt.sixes&&typeof s.fmtOpt.sixes==="object"&&!Array.isArray(s.fmtOpt.sixes)?s.fmtOpt.sixes:{};
-   s.fmtOpt.sixes={...cur,sixesMode:cur.sixesMode==="stroke"?"stroke":"match",
+   s.fmtOpt.sixes={...cur,sixesBall:sixesBallOf(cur),sixesMode:cur.sixesMode==="stroke"?"stroke":"match",
      sixesOrder:normalizeSixesOrder(cur.sixesOrder,s.players.length)};}
   if(!s.holeDetail||typeof s.holeDetail!=="object")s.holeDetail={};
   if(!("holeDetailFormat" in s))s.holeDetailFormat=null;
@@ -3723,7 +3772,7 @@ function impFuzzyName(name,known){ // 姓名與常用選手差一字時建議帶
  for(const k of known){if(!k||Math.abs(k.length-n.length)>1)continue;
   const d=impEdit(n,k);if(d<=1&&(!best||d<best.d))best={name:k,d,exact:false};}
  return best;}
-if(typeof module!=="undefined")module.exports={COURSE_ZONE_DATA,zoneParSI,DRAFT_KEY,makeDraft,parseDraft,normalizeDraftState,draftHasInput,MAX_FORMATS,MAX_MONEY_FORMATS,moneyFormats,effectiveMoneyFormats,canEnableMoney,TEAM_FORMATS,needsTeam,togglePlayerTeam,FORMAT_OPTIONS,OPT_LABELS,DEFAULT_FORMAT_OPT,defaultFmtOpt,optFor,toggleFormatSelection,formatUsesHandicap,COURSES,courseZones,zoneOptions,toggleZone,swapZones,zoneOrderLabel,holeZoneLabel,holeShortLabel,splitHandicap,receivedArray,allocLabel,handicapDetail,verbalActive,nextGive,verbalGive,verbalReceivedArray,verbalDetail,normalizeRosterEntry,upsertRoster,removeRoster,applyRosterToPlayer,strokesReceived,effectiveHandicaps,capped,stablefordPts,matchResult,normalizePairs,pairsFor,pairLabel,presetPairs,pairReceivedArray,pairNets,duelPairsFor,duelCalc,normalizeSixesOrder,sixesSegments,sixesCalc,skinsCalc,vegasCalc,vegasHoleTeams,peoriaCalc,olympicCalc,birdieCalc,BIRDIE_TABLE,moneyUnit,moneyModeOf,moneyAlgoLabel,MONEY_HOLE_DESC,pairwiseHoleNet,holeMoneyPoints,settleMoney,isPairwiseFormat,pairwiseNetPoints,netPointsFor,settleMoneyFor,pairwiseDetail,settlementTable,settlementTableText,holeBreakdown,holeBreakdownText,holeBreakdownRawText,whsDifferential,whsIndex,whsRecordDifferential,computeAll,holeData,countbackSegments,rankWithTie,drawHiddenHoles,normalizeHoleList,parseHoleList,peoriaDefaultCount,peoriaHiddenHoles,OLYMPIC_MEDALS,zoneParNote,COURSE_COORDS,haversineKm,inTaiwanArea,nearestCourse,parseParSI,courseSearchLinks,exampleState,scoreMark,scorecardModel,parseImportedText,parseImportedCSV,parseImportedJSON,parseScorecardText,normalizeImported,mergeImportedPages,parseImportedTableRows,parseImportedHTML,impParseScoreTokens,impExtractWords,impWordRows,impFitHoleSeq,impDetectGrid,impWordCandidates,impAssembleGrid,impSolveNine,impPreprocessPixels,impEstimateSkew,impDetectQuad,impWarpPerspective,impShadowNormalize,impCellGray,cleanNameText,impQuality,impLabelKind,impExcludedExactName,impNameSuspect,impFuzzyName,impSisFromHdcp,impMatchCourse,impCourseDate,mergeKnownPlayers,applyPlayerChoice,impDetectGrids,impHoleRowLabels,impStatRowKind,impProjectionAdjust,impScorecardEvidence,impToken,impLineTokens,impParseVerticalText,impParseTransposedText,impParseHolePairsText,impZoneToken};
+if(typeof module!=="undefined")module.exports={COURSE_ZONE_DATA,zoneParSI,DRAFT_KEY,makeDraft,parseDraft,normalizeDraftState,draftHasInput,MAX_FORMATS,MAX_MONEY_FORMATS,moneyFormats,effectiveMoneyFormats,canEnableMoney,TEAM_FORMATS,needsTeam,togglePlayerTeam,FORMAT_OPTIONS,OPT_LABELS,DEFAULT_FORMAT_OPT,defaultFmtOpt,optFor,toggleFormatSelection,formatUsesHandicap,COURSES,courseZones,zoneOptions,toggleZone,swapZones,zoneOrderLabel,holeZoneLabel,holeShortLabel,splitHandicap,receivedArray,allocLabel,handicapDetail,verbalActive,nextGive,verbalGive,verbalReceivedArray,verbalDetail,normalizeRosterEntry,upsertRoster,removeRoster,applyRosterToPlayer,strokesReceived,effectiveHandicaps,capped,stablefordPts,matchResult,normalizePairs,pairsFor,pairLabel,presetPairs,pairReceivedArray,pairNets,duelPairsFor,duelCalc,normalizeSixesOrder,sixesSegments,sixesCalc,sixesBallOf,SIXES_BALL_LABEL,skinsCalc,vegasCalc,vegasHoleTeams,peoriaCalc,olympicCalc,birdieCalc,BIRDIE_TABLE,moneyUnit,moneyModeOf,moneyAlgoLabel,MONEY_HOLE_DESC,pairwiseHoleNet,holeMoneyPoints,settleMoney,isPairwiseFormat,pairwiseNetPoints,netPointsFor,settleMoneyFor,pairwiseDetail,settlementTable,settlementTableText,holeBreakdown,holeBreakdownText,holeBreakdownRawText,whsDifferential,whsIndex,whsRecordDifferential,computeAll,holeData,countbackSegments,rankWithTie,drawHiddenHoles,normalizeHoleList,parseHoleList,peoriaDefaultCount,peoriaHiddenHoles,OLYMPIC_MEDALS,zoneParNote,COURSE_COORDS,haversineKm,inTaiwanArea,nearestCourse,parseParSI,courseSearchLinks,exampleState,scoreMark,scorecardModel,parseImportedText,parseImportedCSV,parseImportedJSON,parseScorecardText,normalizeImported,mergeImportedPages,parseImportedTableRows,parseImportedHTML,impParseScoreTokens,impExtractWords,impWordRows,impFitHoleSeq,impDetectGrid,impWordCandidates,impAssembleGrid,impSolveNine,impPreprocessPixels,impEstimateSkew,impDetectQuad,impWarpPerspective,impShadowNormalize,impCellGray,cleanNameText,impQuality,impLabelKind,impExcludedExactName,impNameSuspect,impFuzzyName,impSisFromHdcp,impMatchCourse,impCourseDate,mergeKnownPlayers,applyPlayerChoice,impDetectGrids,impHoleRowLabels,impStatRowKind,impProjectionAdjust,impScorecardEvidence,impToken,impLineTokens,impParseVerticalText,impParseTransposedText,impParseHolePairsText,impZoneToken};
 </script>
 
 <script>
