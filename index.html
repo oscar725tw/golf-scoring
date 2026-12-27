@@ -135,7 +135,7 @@ window.resetApp=function(){try{localStorage.removeItem("golfDraft");}catch(e){}l
 window.addEventListener("error",function(e){if(window.__golfBooted)return;var b=document.getElementById("bootErr");if(b)b.textContent="載入錯誤："+(e.message||"未知錯誤")+"，請按上方「清除草稿並重置」。";});
 </script>
 <section id="setup" class="on">
-<div class="guide"><b>第一次使用：</b>① 選球場（或匯入成績）→ ② 填球員與差點 → ③ 勾賽制——每個遊戲會逐項跳出規則設定，逐項選完（或跳過用預設）、確認整體摘要，才算設定完成；結果頁也可回去修正規則並即時重算。最後按「開始記分」。
+<div class="guide"><b>第一次使用：</b>① 選球場（或匯入成績）→ ② 填球員與差點 → ③ 勾賽制——新勾選的遊戲從預設開始（選中＝預設，不留上次選項），逐項跳出規則設定，逐項選完（或跳過用預設）、確認整體摘要，才算設定完成；結果頁也可回去修正規則並即時重算。最後按「開始記分」。
 <details><summary>隱私與保存</summary><p><small>免登入、無帳號。照片只在你的手機瀏覽器內辨識，不會上傳到任何伺服器；第一次辨識需連網下載辨識引擎，之後瀏覽器會快取。草稿、個人資料與紀錄只存在這支手機的瀏覽器，清瀏覽器快取會消失，重要成績請下載圖檔或備份。預設不保留本場紀錄，保存方式在結果頁選擇。</small></p></details></div>
 <div id="lineBar" class="linebar" style="display:none">你正在 LINE 內建瀏覽器開啟：拍照、定位與下載可能受限。建議點右上角「⋯」→「以預設瀏覽器開啟」再使用；成績圖下載失敗時，可長按圖片保存。</div>
 <script>if(/Line\//i.test(navigator.userAgent||""))document.getElementById("lineBar").style.display="block";</script>
@@ -223,7 +223,7 @@ window.addEventListener("error",function(e){if(window.__golfBooted)return;var b=
 <div><label>Slope</label><input id="slope" type="number" placeholder="未填不計差點"></div></div><label>PCC（Playing Conditions Calculation，預設0）</label><input id="pcc" type="number" step="1" value="0"></details>
 </div>
 <div class="card"><h3>2. 球員</h3><div id="profileBox"></div><div id="players"></div><div id="verbalBox"></div>
-<details><summary>球員說明</summary><p>本人不一定是球員1：每一位球員左側選單可選「自填」現場填、「本人」指定該順位為本人（任何順位皆可，含後面順位，全場只一位），或「紀錄」選以往存過的人名（常用選手＋已保存紀錄），自動帶出差點。選「本人」只帶入儲存姓名與差點，該列成績與隊別按匯入資料不變，其他列（含匯入第一列）也不會被覆蓋。匯入預覽中每列姓名下方也可點「本人」，匯入暱稱會換成本人儲存名字並帶入差點，成績不變。姓名直接改字若命中紀錄人名也會自動帶差點。A/B分隊只在選了拉斯/四球/Scramble時，於該賽制規則設定裡分隊；666團體賽的配對順序在666規則設定裡調整。</p></details>
+<details><summary>球員說明</summary><p>本人不一定是球員1：每一位球員左側選單可選「自填」現場填、「設為本人」指定該順位為本人（尚未保存本人資料時顯示「設定本人」，不預設任何姓名；本人姓名只讀這支手機儲存的資料）（任何順位皆可，含後面順位，全場只一位），或「紀錄」選以往存過的人名（常用選手＋已保存紀錄），自動帶出差點。選「設為本人」只帶入儲存姓名與差點，該列成績與隊別按匯入資料不變，其他列（含匯入第一列）也不會被覆蓋。匯入預覽中每列姓名下方也可點「設為本人」，匯入暱稱會換成本人儲存名字並帶入差點，成績不變。姓名直接改字若命中紀錄人名也會自動帶差點。A/B分隊只在選了拉斯/四球/Scramble時，於該賽制規則設定裡分隊；666團體賽的配對順序在666規則設定裡調整。</p></details>
 <div><b>記錄推桿</b><div class="seg" id="puttsSeg"></div></div>
 <details><summary>讓洞規則說明</summary><p><b>讓洞規則（handicap）：</b>每洞 SI 是難度排名，SI 1 最難。差點差模式：最低差點者為基準不讓，其餘依差點差讓桿。全差點模式：每人依自己差點讓桿。負差點（plus）在最容易的洞加桿。<br>
 <b>讓桿分配方式（在各賽制自己的規則區切換）：</b>①全場SI：差點差10 → SI≤10 的10洞各讓1桿。②前後九分開讓：差點差平均分前九/後九，例差10＝前5後5、差9＝前5後4（或前4後5，奇數多1給哪邊可選），各九洞內依該九洞SI相對難度讓桿。③只讓前九／只讓後九：全部讓桿集中在該九洞，超過9桿時最難洞讓2桿。②③及前後九分開讓屬非官方分配，標示為自訂約定，賽前須全組同意。口頭約定讓分每九可超過9洞：超過部分在最難洞讓2桿，每九上限18桿。</p></details></div>
@@ -251,7 +251,7 @@ window.addEventListener("error",function(e){if(window.__golfBooted)return;var b=
 <button class="big" onclick="downloadJSON()">下載 JSON</button></div><div id="exportBox"></div>
 <h3>紀錄保存</h3><div class="seg" id="saveSeg"></div>
 <button class="big" onclick="saveRecord()">依上方選擇保存本場</button>
-<p id="saveMsg"></p><h3>草稿</h3><details><summary>草稿說明</summary><p><small>輸入會自動存草稿在本機，跳出再回來自動還原到離開時畫面。</small></p></details><button class="big" style="background:#b91c1c" onclick="clearDraft()">清除草稿／開新局</button></div>
+<p id="saveMsg"></p><h3>草稿</h3><details><summary>草稿說明</summary><p><small>輸入會自動存草稿在本機；已輸入成績的進行中草稿跳出再回來會還原，未開始記分時重新開啟視為新開一場，遊戲勾選與逐項規則清空、從預設重新選，不留上次選擇。</small></p></details><button class="big" style="background:#b91c1c" onclick="clearDraft()">清除草稿／開新局</button></div>
 <div class="card"><h3>常用選手設定（紀錄產生後）</h3><div id="rosterBox"></div></div>
 </section>
 
@@ -1937,10 +1937,8 @@ function normalizeDraftState(s){
     s.sis=(n===9?[4,2,8,1,5,3,9,6,7]:[7,3,15,1,9,5,17,11,13,8,4,16,2,10,6,18,12,14]).slice();
   else s.sis=s.sis.map(v=>+v);
   {let selfSeen=false;
-   const hasExplicitSelf=s.players.some(p=>p.src==="self");
    s.players=s.players.map((p,i)=>{
-    let src=["self","roster","manual"].includes(p.src)?p.src:
-     (i===0&&!hasExplicitSelf?"self":"manual"); // 舊草稿無src：球員1原為本人；已有明確本人順位時不搶
+    let src=["self","roster","manual"].includes(p.src)?p.src:"manual"; // 無src一律自填：不預設任何一列為本人，本人只由使用者明確選「設為本人」
     if(src==="self"){if(selfSeen)src="manual";else selfSeen=true;}
     return{name:cleanNameText(p.name)||`球員${i+1}`,hcp:Number.isFinite(+p.hcp)?+p.hcp:18,
      team:p.team==="B"?"B":"A",src};});}
@@ -2807,7 +2805,7 @@ function impParseVerticalText(text){ // 逐格換行複製（連結頁全選複�
    !/golf|club|country|date|score|hole|total/i.test(s);};
  for(const line of lines){
   const t=impNorm(line).trim(),parts=partsOf(line);
-  // 標籤/姓名與第一格同行（如「HOLE 10」「楊正平 6」）
+  // 標籤/姓名與第一格同行（如「HOLE 10」「球員甲 6」）
   if(parts.length>=2){
    const k0=impExcludedExactName(parts[0]);
    const rest=parts.slice(1).map(impToken);
@@ -3838,7 +3836,7 @@ function purgePrePublicTestData(){
  }catch(e){return false;}}
 let state={course:"",date:new Date().toISOString().slice(0,10),
  pars:[4,4,3,5,4,4,3,4,5,4,4,3,5,4,4,3,4,5],sis:[7,3,15,1,9,5,17,11,13,8,4,16,2,10,6,18,12,14],
- players:[{name:"球員1",hcp:18,team:"A",src:"self"},{name:"球員2",hcp:18,team:"B",src:"manual"},{name:"球員3",hcp:18,team:"A",src:"manual"},{name:"球員4",hcp:18,team:"B",src:"manual"}],
+ players:[{name:"球員1",hcp:18,team:"A",src:"manual"},{name:"球員2",hcp:18,team:"B",src:"manual"},{name:"球員3",hcp:18,team:"A",src:"manual"},{name:"球員4",hcp:18,team:"B",src:"manual"}],
  formats:[],fmtOpt:{},holeDetail:{},holeDetailFormat:null,fmtMsg:"",putts:"off",profile:null,roster:[],rosterOpen:false,rosterEdit:-1,rosterMsg:"",verbal:{enabled:false,strongest:0,gives:[{front:0,back:0},{front:0,back:0},{front:0,back:0},{front:0,back:0}]},verbalOpen:false,
  scores:[],puttScores:[],scramble:{A:Array(18).fill(null),B:Array(18).fill(null)},hiddenHoles:[],olympicMedals:[],parConflict:"",hole:0,saveMode:"none",courseHoles:18,zoneLabel:"1號洞開球（1-9洞） → 10號洞開球（10-18洞）",playHoles:18,selectedZones:["1號洞開球（1-9洞）","10號洞開球（10-18洞）"],zonesList:["1號洞開球（1-9洞）","10號洞開球（10-18洞）"],tab:"setup",parSource:"",parPasted:false};
 function resetScores(){const n=state.pars.length;state.scores=state.players.map(()=>Array(n).fill(null));state.puttScores=state.players.map(()=>Array(n).fill(null));
@@ -3882,11 +3880,13 @@ function restoreDraft(){
  openFmtConfig=(d.extra&&state.formats.includes(d.extra.openFmtConfig))?d.extra.openFmtConfig:null;
  openResultGame=(d.extra&&state.formats.includes(d.extra.openResultGame))?d.extra.openResultGame:null;
  fmtConfigured=new Set(((d.extra&&d.extra.fmtConfigured)||[]).filter(f=>state.formats.includes(f)));
- // 舊版預設勾選（比總桿/淨桿/Stableford）且尚未開始記分、也未逐項設定過：視為舊預設而非使用者選擇，清空重選；
- // 已開始記分或已設定過的草稿照常保留，不動進行中的局。
- if(!draftHasInput(state)&&!fmtConfigured.size&&state.formats.length===3
-  &&["stroke","net","stableford"].every(f=>state.formats.includes(f))){
-  state.formats=[];openFmtConfig=null;openResultGame=null;}
+ // 新開一場：草稿還沒輸入任何成績時，遊戲勾選與逐項規則全清、從預設重新選，
+ // 不把上次選的遊戲與選項帶回來；已輸入成績的進行中草稿才還原賽制與規則。
+ if(!draftHasInput(state)){
+  state.formats=[];state.fmtOpt={};fmtConfigured=new Set();
+  openFmtConfig=null;openResultGame=null;fmtWizard=null;}
+ else state.formats.forEach(f=>{if(!fmtConfigured.has(f))delete state.fmtOpt[f];}); // 未完成逐項設定者回預設，不留上次選項
+ if(!state.profile)state.players.forEach(pl=>{if(pl.src==="self")pl.src="manual";}); // 沒儲存本人資料就不標任何列為本人
  renderCourseOptions();
  if(d.extra){$("course").value=d.extra.customCourse||"";$("courseSearch").value=d.extra.courseSearch||"";
   $("cr").value=d.extra.cr||"";$("slope").value=d.extra.slope||"";if($("pcc"))$("pcc").value=d.extra.pcc??"0";}
@@ -4026,33 +4026,50 @@ function applyParPaste(){
  resetScores();renderSetup();renderScore();markDirty();
  show(`已帶入 ${r.pars.length} 洞帕${r.sis?"/SI":"（SI 維持原值，請確認）"}，總帕 ${r.pars.reduce((a,b)=>a+b,0)}。請對記分卡核對。`,"ok");
 }
-function loadProfile(){try{return JSON.parse(store.get("golfProfile")||"null");}catch(e){return null;}}
-function syncSelfFromProfile(){ // 本人只帶入儲存姓名＋差點到標記為本人的那一列（任何順位）；無標記時找同名列；隊別/成績/其他列不動，無指定列時不自動塞第一列
+function loadProfile(){ // 本人姓名只讀這支手機儲存的資料，程式不預設任何姓名；沒儲存或資料不完整回傳null
+ try{const p=JSON.parse(store.get("golfProfile")||"null");
+  const name=cleanNameText(p&&p.name);
+  return name?{name,hcp:Number.isFinite(+p.hcp)?+p.hcp:0,team:p.team==="B"?"B":"A"}:null;
+ }catch(e){return null;}}
+function syncSelfFromProfile(){ // 只帶入儲存姓名＋差點到使用者明確「設為本人」的那一列；同名不自動指定、不自動塞第一列
  if(!state.profile)return -1;
- let idx=state.players.findIndex(p=>p.src==="self");
- if(idx<0)idx=state.players.findIndex(p=>p.name===state.profile.name);
+ const idx=state.players.findIndex(p=>p.src==="self");
  if(idx>=0)state.players=applyPlayerChoice(state.players,idx,
   {...state.profile,src:"self"});
  return idx;}
 function applyProfile(){state.profile=loadProfile();
- if(state.profile)state.profile.name=cleanNameText(state.profile.name);
  if(state.profile)syncSelfFromProfile();}
+function clearProfile(){ // 清除這支手機的本人資料：之後每列只顯示「設定本人」，不預設姓名
+ if(!state.profile)return;
+ ask("清除這支手機儲存的本人資料？清除後每列只顯示「設定本人（尚未設定）」，不會預設任何姓名；本場已設為本人的那一列會回到「球員N／差點18」，已輸入成績保留。常用選手與已保存紀錄不刪。",function(){
+  store.remove("golfProfile");state.profile=null;
+  state.players=state.players.map((pl,i)=>pl.src==="self"
+   ?{...pl,name:`球員${i+1}`,hcp:18,src:"manual"}:pl);
+  renderSetup();renderScore();renderResults();
+  toast("本人資料已清除，現在顯示「設定本人」，不預設姓名");});}
+function focusProfileSetup(){ // 尚未設定本人時，帶使用者到設定本人欄位
+ renderSetup();renderScore();
+ const box=$("profileBox"),input=$("profName");
+ if(box)box.scrollIntoView({behavior:"smooth",block:"center"});
+ if(input)setTimeout(()=>input.focus(),350);
+ toast("尚未設定本人：請先在「設定本人」輸入姓名與差點並保存，再到球員列選「設為本人」");}
 function saveProfile(){const name=cleanNameText($("profName").value);if(!name){toast("請先輸入暱稱");return;}
  state.profile={name,hcp:+$("profHcp").value||0,team:$("profTeam").value};
  store.set("golfProfile",JSON.stringify(state.profile));
  const idx=syncSelfFromProfile();
- toast(idx>=0?`本人資料已保存，姓名與差點帶入球員${idx+1}（成績不變）`:"本人資料已保存，可在任一球員列（含後面順位）選「本人」指定，只帶入姓名與差點");
+ toast(idx>=0?`本人資料已保存，姓名與差點帶入球員${idx+1}（成績不變）`:"本人資料已保存，可在任一球員列（含後面順位）選「設為本人」，只帶入姓名與差點");
  renderSetup();renderScore();}
 function renderProfile(){
  const p=state.profile;
  const form=`<div class="grid3"><input id="profName" placeholder="暱稱" value="${p?escHtml(p.name):""}">
  <input id="profHcp" type=number placeholder="差點" value="${p?p.hcp:""}">
  <select id="profTeam"><option value="A" ${p&&p.team==="A"?"selected":""}>A隊</option><option value="B" ${p&&p.team==="B"?"selected":""}>B隊</option></select></div>
- <button class="big" onclick="saveProfile()">${p?"更新我的資料":"保存我的資料（本人）"}</button>
- <details><summary>個人資料說明</summary><p><small>只存在這支手機。本人不固定第一位：在任一球員列左側選「本人」即可指定該順位（含後面順位），全場只一位；只帶入儲存姓名與差點，該列成績與隊別按匯入資料不變，其他列不覆蓋。</small></p></details>`;
+ <button class="big" onclick="saveProfile()">${p?"更新本人資料":"保存本人資料"}</button>
+ ${p?`<button class="big sub" onclick="clearProfile()">清除本人資料（這支手機）</button>`:""}
+ <details><summary>本人資料說明</summary><p><small>本人姓名只讀這支手機儲存的資料，程式不預設任何姓名；別人第一次使用只會看到「設定本人」。保存後，在任一球員列左側選「設為本人」即可指定該順位（含後面順位），全場只一位；只帶入儲存姓名與差點，該列成績與隊別不變，其他列不覆蓋。清除本人資料後，姓名不再出現。</small></p></details>`;
  const selfIdx=p?state.players.findIndex(x=>x.src==="self"): -1;
- $("profileBox").innerHTML=p?`<details><summary>我的資料（本人${selfIdx>=0?`・球員${selfIdx+1}`:"・尚未選入本場"}）：${escHtml(p.name)}・差點${p.hcp}・${p.team}隊（點開修改）</summary>${form}</details>`
-  :`<b>首次使用：先輸入你的個人資料</b>${form}`;
+ $("profileBox").innerHTML=p?`<details><summary>本人資料（只存這支手機${selfIdx>=0?`・已設為球員${selfIdx+1}`:"・尚未設入本場"}）：${escHtml(p.name)}・差點${p.hcp}・${p.team}隊（點開修改／清除）</summary>${form}</details>`
+  :`<b>設定本人：輸入你的姓名與差點（只存這支手機，不預設姓名）</b>${form}`;
 }
 function loadRoster(){try{const r=JSON.parse(store.get("golfRoster")||"[]");
  return Array.isArray(r)?r.map(normalizeRosterEntry).filter(Boolean):[];}catch(e){return[];}}
@@ -4074,13 +4091,13 @@ function pickRoster(pi,ri){const p=applyRosterToPlayer(state.roster[ri]);if(!p)r
  state.players=applyPlayerChoice(state.players,pi,{...p,src:"roster"});
  state.rosterMsg=`球員${pi+1}已帶入 ${p.name}（差點${p.hcp}・${p.team}隊）`;
  renderSetup();renderScore();}
-function pickPlayerSource(pi,v){ // 每位球員來源：自填／本人／紀錄（以往存過的人名，自動帶差點）
+function pickPlayerSource(pi,v){ // 每位球員來源：自填／設為本人／紀錄（以往存過的人名，自動帶差點）
  if(v==="manual"){state.players=applyPlayerChoice(state.players,pi,null);
   renderSetup();renderScore();return;}
- if(v==="self"){
-  if(!state.profile){toast("尚未保存本人資料，請先在上方輸入並保存");renderSetup();return;}
+ if(v==="setupSelf"||v==="self"){
+  if(!state.profile){focusProfileSetup();return;}
   state.players=applyPlayerChoice(state.players,pi,{...state.profile,src:"self"});
-  toast(`本人「${state.profile.name}」已指定為球員${pi+1}，只帶入姓名與差點${state.profile.hcp}，本列成績與其他列不變`);
+  toast(`已將球員${pi+1}設為本人「${state.profile.name}」，只帶入姓名與差點${state.profile.hcp}，本列成績與其他列不變`);
   renderSetup();renderScore();return;}
  const entry=knownPlayers()[+String(v).replace("known:","")];
  if(!entry){renderSetup();return;}
@@ -4132,7 +4149,7 @@ function renderRoster(){
  <button class="big" onclick="saveRosterEntry()">${editing?"更新這位常用選手":"新增常用選手"}</button>
  ${editing?`<button class="big" style="background:#64748b" onclick="cancelRosterEdit()">取消編輯</button>`:""}
  ${state.rosterMsg?`<p class="ok">${escHtml(state.rosterMsg)}</p>`:""}
- <details><summary>常用選手說明</summary><p><small>只存在這支手機。開局每一位球員都可用下拉選「紀錄」帶入以往存過的人名（常用＋已保存紀錄）與差點、選「本人」帶入個人資料（任何順位），或選「自填」現場填。</small></p></details>
+ <details><summary>常用選手說明</summary><p><small>只存在這支手機。開局每一位球員都可用下拉選「紀錄」帶入以往存過的人名（常用＋已保存紀錄）與差點、選「設為本人」帶入個人資料（任何順位），或選「自填」現場填。</small></p></details>
  </details>`;}
 function syncVerbal(){const v=state.verbal;v.gives=v.gives||[];
  while(v.gives.length<state.players.length)v.gives.push({front:0,back:0});
@@ -4369,16 +4386,42 @@ function teamBoxHTML(f){
 function amountBoxHTML(f,opt){
  return `<div class="grid"><div>${moneyModeOf(opt,f)==="hole"
   ?`<label>每洞金額（預設100，該洞勝負固定金額）</label><input type=number value="${opt.perHole}" onchange="setFmtOpt('${f}','perHole',+this.value)"><p><small>${MONEY_HOLE_DESC[f]||""}</small></p>`
-  :`<label>${f==="sixes"?"每段金額（贏段隊每人得、輸段隊每人付）":f==="birdie"?"每分金額（逐人對賭，差1分收/付此金額）":f==="vegas"?"每分金額（拉斯分數差×此金額）":"每分金額（分數差×此金額）"}</label><input type=number value="${opt.perPoint}" onchange="setFmtOpt('${f}','perPoint',+this.value)">`}</div>
+  :`<label>${f==="sixes"?"每段金額（預設100，贏段隊每人得、輸段隊每人付）":f==="birdie"?"每分金額（預設100，逐人對賭，差1分收/付此金額）":f==="vegas"?"每分金額（預設100，拉斯分數差×此金額）":"每分金額（預設100，分數差×此金額）"}</label><input type=number value="${opt.perPoint}" onchange="setFmtOpt('${f}','perPoint',+this.value)">`}</div>
  <div><label>每人上限（0=不設）</label><input type=number value="${opt.cap}" onchange="setFmtOpt('${f}','cap',+this.value)"></div></div>
- <p><small>改好數字按「選好了，下一項」；不改就跳過用預設。</small></p>`;}
+ <p><small>改好數字按「選好了，下一項」；按跳過會回到預設（金額100、上限0），不留上次數字。</small></p>`;}
+function resetFmtOptToDefault(f){ // 新勾選/未完成設定：清掉上次選項，逐項選中就是預設
+ delete state.fmtOpt[f];
+ if(defaultFmtOpt(f).money==="on"&&state.formats.includes(f)&&!canEnableMoney(state,f))
+  state.fmtOpt[f]={money:"off"}; // 預設開金額但已滿3種：金額先關，其餘仍為預設
+ if(f==="peoria")sealHidden();}
 function openFmtWizard(f,returnTab){
  if(!state.formats.includes(f))return;
+ if(returnTab!=="result"&&!fmtConfigured.has(f))resetFmtOptToDefault(f); // 結果頁修正保留現行設定供改錯，其餘從預設開始
  const steps=wizardSteps(f);
  fmtWizard={f,stepId:steps.length?steps[0].id:"summary",returnTab:returnTab||state.tab||"setup"};
  renderWizard();saveDraft();}
 function closeFmtWizard(){fmtWizard=null;renderWizard();saveDraft();}
-function wizardGo(delta){ // 上一步／下一項／跳過（用目前預設值）都走這裡
+function wizardSkip(){ // 跳過＝這一項回到預設值（不是留在上次選項），再跳下一項
+ if(!fmtWizard||fmtWizard.stepId==="summary")return;
+ const f=fmtWizard.f,steps=wizardSteps(f);
+ const step=steps.find(st=>st.id===fmtWizard.stepId);
+ if(!step)return;
+ if(step.key){if(!applyFmtOpt(f,step.key,defaultFmtOpt(f)[step.key])){renderSetupAnchored();return;}}
+ else if(step.id==="team")state.players.forEach((pl,i)=>pl.team=i%2?"B":"A"); // 預設分隊：奇數位A、偶數位B
+ else if(step.id==="pairs")state.fmtOpt[f]={...(state.fmtOpt[f]||{}),pairs:normalizePairs([[0,1]],state.players.length)};
+ else if(step.id==="sixesOrder")state.fmtOpt.sixes={...(state.fmtOpt.sixes||{}),sixesOrder:[0,1,2,3]};
+ else if(step.id==="hero")state.fmtOpt.onethree={...(state.fmtOpt.onethree||{}),hero:0};
+ else if(step.id==="amount")state.fmtOpt[f]={...(state.fmtOpt[f]||{}),perPoint:100,perHole:100,cap:0};
+ else if(step.id==="peoriaBox"){const mode=optFor(state,"peoria").peoriaMode; // 保留剛選的隱藏洞方式，其餘回預設
+  state.fmtOpt.peoria={...(state.fmtOpt.peoria||{}),peoriaMode:mode,
+   peoriaDraw:defaultFmtOpt("peoria").peoriaDraw,peoriaCount:peoriaDefaultCount(state.pars.length),
+   designatedHoles:[],designatedCount:peoriaDefaultCount(state.pars.length)};
+  sealHidden();}
+ const idx=steps.findIndex(st=>st.id===step.id);
+ const nextSteps=wizardSteps(f); // 回預設後條件式項目可能增減，依原位置往下找下一項
+ fmtWizard.stepId=idx+1<nextSteps.length?nextSteps[idx+1].id:"summary";
+ renderSetupAnchored();renderScore();renderResults();}
+function wizardGo(delta){ // 上一步／選好了下一項（跳過走 wizardSkip，套用預設）
  if(!fmtWizard)return;
  const steps=wizardSteps(fmtWizard.f);
  if(fmtWizard.stepId==="summary"){
@@ -4434,21 +4477,21 @@ function renderWizard(){
  }else if(step.key){
   const k=step.key,def=defaultFmtOpt(f)[k];
   body=`<div class="wizStep">${escHtml(step.title)}</div>
-  <p class="wizHint">點一個選項就自動跳下一項；不想選可跳過用預設（標「預設」者）。</p>
+  <p class="wizHint">選中（✓）就是目前選擇；新設定時選中＝預設（標「預設」者），不留上次選項。點選項自動跳下一項，按跳過回到預設。</p>
   <div class="wizOpts">${optChoices(f,k).map(([v,n])=>
    `<button type="button" class="${opt[k]===v?"on":""}" onclick="wizardPick('${f}','${k}','${v}')">${escHtml(n)}${v===def?'<span class="wizTag">預設</span>':""}${opt[k]===v?'<span class="wizCheck">✓</span>':""}</button>`).join("")}</div>
   <div class="wizFoot"><button type="button" ${idx===0?"disabled":""} onclick="wizardGo(-1)">← 上一步</button>
-  <button type="button" onclick="wizardGo(1)">跳過（用預設）→</button></div>`;
+  <button type="button" onclick="wizardSkip()">跳過（用預設）→</button></div>`;
  }else{
   const custom={team:()=>teamBoxHTML(f),
    pairs:()=>pairBoxHTML(f,opt),sixesOrder:()=>sixesBoxHTML(opt),
    hero:()=>onethreeBoxHTML(opt),allpairs:()=>allpairsBoxHTML(opt),
    amount:()=>amountBoxHTML(f,opt),peoriaBox:()=>peoriaBoxHTML(false)}[step.id];
   body=`<div class="wizStep">${escHtml(step.title)}</div>
-  <p class="wizHint">在下方選好後按「選好了，下一項」；不改可跳過用預設。</p>
+  <p class="wizHint">在下方選好後按「選好了，下一項」；按跳過會回到這一項的預設，不留上次選項。</p>
   ${custom?custom():""}
   <div class="wizFoot"><button type="button" ${idx===0?"disabled":""} onclick="wizardGo(-1)">← 上一步</button>
-  <button type="button" onclick="wizardGo(1)">跳過（用預設）</button>
+  <button type="button" onclick="wizardSkip()">跳過（用預設）</button>
   <button type="button" class="primary" onclick="wizardGo(1)">${idx+1>=steps.length?"選好了，看整體摘要":"選好了，下一項"} →</button></div>`;
  }
  // 同一項內因勾選洞號、切換分隊等操作重繪時，保留原本捲到的位置，不跳回頁面最上面；
@@ -4487,12 +4530,12 @@ function renderSetup(){
    const val=isSelf?"self":(knownIdx>=0&&p.src!=="manual"?"known:"+knownIdx:
     (knownIdx>=0&&!p.src?"known:"+knownIdx:"manual"));
    const opts=`<option value="manual" ${val==="manual"?"selected":""}>自填</option>`+
-    (state.profile?`<option value="self" ${val==="self"?"selected":""}>本人：${escHtml(state.profile.name)}（差點${state.profile.hcp}）</option>`
-     :`<option value="self" disabled>本人（尚未設定）</option>`)+
+    (state.profile?`<option value="self" ${val==="self"?"selected":""}>${val==="self"?"本人 ✓":"設為本人"}：${escHtml(state.profile.name)}（差點${state.profile.hcp}）</option>`
+     :`<option value="setupSelf">設定本人（尚未設定）</option>`)+
     (knownOpts.length?`<optgroup label="紀錄（以往存過）">`+knownOpts.map(ki=>{
       const e=known[ki];
       return`<option value="known:${ki}" ${val==="known:"+ki?"selected":""}>紀錄：${escHtml(e.name)}（差點${e.hcp}）</option>`;}).join("")+`</optgroup>`:"");
-   return `<div class="playerrow"><select aria-label="球員${i+1}來源（自填／本人／紀錄）" onchange="pickPlayerSource(${i},this.value)">${opts}</select>
+   return `<div class="playerrow"><select aria-label="球員${i+1}來源（自填／設為本人／紀錄）" onchange="pickPlayerSource(${i},this.value)">${opts}</select>
    <input value="${escHtml(p.name)}" aria-label="球員${i+1}姓名" onchange="editPlayerName(${i},this.value)">
    <input type=number value="${p.hcp}" placeholder="差點" aria-label="球員${i+1}差點" onchange="editPlayerHcp(${i},this.value)"></div>`;
   }).join("");}
@@ -4552,11 +4595,12 @@ function toggleFormat(k,on){
   toast(state.fmtMsg);renderSetup();return;}
  const r=toggleFormatSelection(state.formats,k,on);
  state.formats=r.formats;state.fmtMsg="";
+ resetFmtOptToDefault(k); // 新勾選從預設開始、取消勾選清掉上次選項，逐項選中＝預設
  if(!on&&openFmtConfig===k)openFmtConfig=null;
  if(!on){fmtConfigured.delete(k);if(fmtWizard&&fmtWizard.f===k)fmtWizard=null;}
  if(!on&&openResultGame===k)openResultGame=null;
- // 抓鳥預設金額開（或先前開過金額）：金額已滿3種時賽制照樣加入，只把金額先關閉
- if(on&&moneyFormats(state).includes(k)&&!effectiveMoneyFormats(state).includes(k)){
+ // 抓鳥預設金額開：金額已滿3種時賽制照樣加入，只把金額先關閉並告知
+ if(on&&defaultFmtOpt(k).money==="on"&&optFor(state,k).money!=="on"){
    state.fmtOpt[k]={...(state.fmtOpt[k]||{}),money:"off"};
    const name=(FORMATS.find(x=>x[0]===k)||[])[1]||k;
    state.fmtMsg=`金額遊戲最多3種，請先關閉一種；「${name}」已加入賽制，金額先關閉。`;
@@ -4579,8 +4623,10 @@ function collect(){const custom=cleanNameText($("course").value);if(custom)state
 function startGame(){collect();
  const pending=state.formats.filter(f=>!fmtConfigured.has(f));
  const go=()=>{showTab("score");renderScore();};
- if(pending.length){ask(`尚有 ${pending.length} 個遊戲未逐項設定規則（${pending.map(fmtName).join("、")}），目前將用預設值。要先逐項設定，還是直接開始？`,
-   go,"直接開始（用預設）","先逐項設定",()=>openFmtWizard(pending[0],"setup"));return;}
+ const goDefault=()=>{pending.forEach(f=>{resetFmtOptToDefault(f);fmtConfigured.add(f);});
+  renderSetup();go();};
+ if(pending.length){ask(`尚有 ${pending.length} 個遊戲未逐項設定規則（${pending.map(fmtName).join("、")}），直接開始會用預設值（不留上次選項）。要先逐項設定，還是直接開始？`,
+   goDefault,"直接開始（用預設）","先逐項設定",()=>openFmtWizard(pending[0],"setup"));return;}
  go();}
 function moveHole(d){state.hole=Math.min(state.pars.length-1,Math.max(0,state.hole+d));renderScore();}
 function setScore(pi,v){state.scores[pi][state.hole]=v==null||v===""?null:Math.max(1,+v);renderScore();}
@@ -4998,7 +5044,7 @@ function showImportPreview(result,sourceLabel){
  if(result&&result.retake)html+=`<p class="warn">${impEsc(result.retake)}</p>`;
  if(warn&&warn.length)html+=`<p class="warn">${warn.map(impEsc).join("<br>")}</p>`;
  if(n===9)html+=`<p class="warn">目前只辨識到 9 洞。若原卡是 18 洞（前後九／兩區），請取消預覽、再加入另一區／另一張圖片後重新送出辨識，系統會合併為 18 洞；單張圖含上下兩區也會自動全抓合併。真 9 洞可直接確認匯入。</p>`;
- html+=`<p><small>已填 ${d.filled} 格桿數・${d.players.length} 人・${n} 洞${d.zoneLabel?`・${impEsc(d.zoneLabel)}`:""}。空白格＝未打/待補。姓名、差點、帕、每洞桿數都可改；<b>每位球員列左側姓名下方可點「本人」指定該列為本人</b>（任何順位皆可，只帶入本人儲存名字與差點，該列成績與其他列不變），也可「刪除此列」，姓名直接改字即可。「帕 PAR」列是標準桿、不是球員，不會匯入為球員。</small></p>`;
+ html+=`<p><small>已填 ${d.filled} 格桿數・${d.players.length} 人・${n} 洞${d.zoneLabel?`・${impEsc(d.zoneLabel)}`:""}。空白格＝未打/待補。姓名、差點、帕、每洞桿數都可改；<b>每位球員列左側姓名下方可點「設為本人」指定該列為本人（尚未設定本人時點「設定本人」先保存）</b>（任何順位皆可，只帶入本人儲存名字與差點，該列成績與其他列不變），也可「刪除此列」，姓名直接改字即可。「帕 PAR」列是標準桿、不是球員，不會匯入為球員。</small></p>`;
  if(badCount||lowCount||fixedCount||nameCount)
   html+=`<p class="impLegend"><span class="impBad">紅：未辨識/異常 ${badCount} 格</span>
    <span class="impLow">黃：低信心請核對 ${lowCount} 格</span>
@@ -5025,7 +5071,7 @@ function showImportPreview(result,sourceLabel){
   const front=p.scores.slice(0,9).reduce((s,v)=>s+(v||0),0);
   const back=n===18?p.scores.slice(9).reduce((s,v)=>s+(v||0),0):0;
   const t=p.totals||{};
-  html+=`<tr><td class="impNameCell"><input class="impName ${p.nameFlag?"impLow":""}" title="${p.nameFlag?"姓名辨識不清，請指定此列球員":"姓名可直接改字"}" placeholder="球員姓名" data-imp-name="${pi}" value="${impEsc(p.name)}" onchange="impNameChanged(${pi},this)"><button type="button" class="impSelf ${p.src==="self"?"on":""}" onclick="impPickSelf(${pi})" aria-label="指定${impEsc(p.name)}這一列為本人">${p.src==="self"?"本人 ✓（已指定）":(state.profile?`本人：${impEsc(state.profile.name)}`:"本人（尚未設定）")}</button><button type="button" class="impDel" onclick="removeImportPlayer(${pi})" aria-label="刪除${impEsc(p.name)}這一列">🗑 刪除此列</button></td>
+  html+=`<tr><td class="impNameCell"><input class="impName ${p.nameFlag?"impLow":""}" title="${p.nameFlag?"姓名辨識不清，請指定此列球員":"姓名可直接改字"}" placeholder="球員姓名" data-imp-name="${pi}" value="${impEsc(p.name)}" onchange="impNameChanged(${pi},this)"><button type="button" class="impSelf ${p.src==="self"?"on":""}" onclick="impPickSelf(${pi})" aria-label="指定${impEsc(p.name)}這一列為本人">${p.src==="self"?"本人 ✓（已設為本人）":(state.profile?`設為本人：${impEsc(state.profile.name)}`:"設定本人（尚未設定）")}</button><button type="button" class="impDel" onclick="removeImportPlayer(${pi})" aria-label="刪除${impEsc(p.name)}這一列">🗑 刪除此列</button></td>
   <td><input class="impHcp" type=number step="0.1" data-imp-hcp="${pi}" value="${p.hcp}"></td>`+
   p.scores.map((v,h)=>{const f=p.flags[h]||"";
    const conf=p.conf&&p.conf[h]!=null?`信心${p.conf[h]}%`:"";
@@ -5077,7 +5123,7 @@ function impScoreChanged(pi,h,el){ // 主表改值 -> 同步原圖裁切旁輸�
  const crop=document.querySelector(`[data-imp-crop-score="${pi}:${h}"]`);
  if(crop)crop.value=el.value;}
 function impPickSelf(pi){ // 匯入暱稱列點「本人」：只帶入本人儲存名字＋差點，該列成績/隊別與其他列（含第一列）完整保留
- if(!state.profile){toast("尚未保存本人資料，請先在球員區輸入並保存本人資料");return;}
+ if(!state.profile){focusProfileSetup();return;}
  syncImportDraftFromPreview();
  if(!importDraft||!importDraft.players[pi])return;
  importDraft.players.forEach((q,qi)=>{if(qi!==pi&&q.src==="self")q.src="manual";}); // 原本人列只取消標記，不覆蓋姓名/差點/成績
