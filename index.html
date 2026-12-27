@@ -15,7 +15,7 @@ label{font-size:14px;color:#3f5546}input,select,textarea{font-size:17px;padding:
 button{cursor:pointer}.big{width:100%;min-height:54px;padding:16px;font-size:19px;border:0;border-radius:12px;background:#166534;color:#fff;font-weight:700;margin:8px 0}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.seg button{min-height:44px;padding:10px 14px;border:1px solid #166534;background:#fff;color:#14532d;border-radius:999px;font-size:15px}
 .seg button.on{background:#166534;color:#fff;font-weight:700}.seg a{padding:10px 13px;border:1px solid #166534;background:#fff;border-radius:999px;font-size:15px;color:#14532d;text-decoration:none}
-.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:420px){.chk{grid-template-columns:minmax(0,1fr)}}.chk label{background:#eef5ee;padding:12px;border-radius:10px;font-size:16px;color:#1c2b21}.fmtitem{background:#eef5ee;border-radius:10px;padding:10px 12px;min-width:0}.fmtrow{display:flex;align-items:center;gap:6px}.fmtrow label{flex:1;background:none;padding:4px 0;min-width:0;overflow-wrap:anywhere}.rulebtn{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid #166534;background:#fff;color:#14532d;font-weight:800;font-size:15px;padding:0}.rulebtn.on{background:#166534;color:#fff}.fmtitem .rule{display:none;font-size:14px;line-height:1.6;color:#334155;padding:8px 2px 2px;border-top:1px dashed #b7d8b0;margin-top:6px;overflow-wrap:anywhere}.fmtitem.open .rule{display:block}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}@media(max-width:420px){.chk{grid-template-columns:minmax(0,1fr)}}.chk label{background:#eef5ee;padding:12px;border-radius:10px;font-size:16px;color:#1c2b21}.fmtitem{background:#eef5ee;border-radius:10px;padding:10px 12px;min-width:0}.fmtrow{display:flex;align-items:center;gap:6px}.fmtrow label{flex:1;background:none;padding:4px 0;min-width:0;overflow-wrap:anywhere}.rulebtn{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid #166534;background:#fff;color:#14532d;font-weight:800;font-size:15px;padding:0}.rulebtn.on{background:#166534;color:#fff}.fmtitem .rule{display:none;font-size:14px;line-height:1.6;color:#334155;padding:8px 2px 2px;border-top:1px dashed #b7d8b0;margin-top:6px;overflow-wrap:anywhere}.fmtitem.open .rule{display:block}.fmtitem.inelig{opacity:.6}.fmtitem.inelig label{color:#64748b;cursor:not-allowed}
 .chk input{width:auto;transform:scale(1.4);margin-right:8px}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #c9d6cb;padding:6px 4px;text-align:center}th{background:#e8f2e9;color:#14532d}tbody tr:nth-child(even) td{background:#f4f8f4}
 td input{padding:6px;font-size:15px;text-align:center;min-width:44px}
@@ -433,11 +433,20 @@ birdie:"玩法：以約定基準逐洞計分，總分高者勝。基準三選一
 let openRules=new Set();
 let openFmtConfig=null; // 最近完成逐項設定的賽制（其設定摘要在開局頁展開顯示）
 let fmtWizard=null; // 規則逐項設定精靈：{f,stepId,returnTab}，一次一項、選完下一項、全部選完顯示摘要確認才結束
+let wizRenderedKey=null; // 上次精靈畫面是那個賽制的那一項：同一項內重繪（勾洞號等）保留捲動位置，不跳回頂端
 let fmtConfigured=new Set(); // 已逐項選完並確認摘要的賽制
 let openResultGame=null; // 目前展開的各遊戲結果（一次一個；預設全部收折點開才看，重繪時保留展開）
 const MAX_MONEY_FORMATS=3; // 賽制可多選（15種都可同時看成績排名）；只有開金額結算的遊戲最多三種
 const MAX_FORMATS=MAX_MONEY_FORMATS; // 舊名保留相容：現指金額遊戲上限，非賽制選擇上限
 const TEAM_FORMATS=["vegas","bestball","scramble"];
+// 各遊戲人數需求：exact=剛好幾人（無法分隊/不符合就不讓選），min=至少幾人；未列者1人也可（個人成績）
+const FORMAT_PLAYER_REQ={match:{min:2},nassau:{min:2},onethree:{exact:4},allpairs:{exact:4},
+ skins:{min:2},vegas:{exact:4},bestball:{exact:4},sixes:{exact:4},scramble:{min:2},
+ olympic:{min:2},birdie:{min:2}};
+function formatEligible(f,n){const r=FORMAT_PLAYER_REQ[f];if(!r)return true;
+ return r.exact?n===r.exact:n>=r.min;}
+function formatReqLabel(f){const r=FORMAT_PLAYER_REQ[f];if(!r)return "";
+ return r.exact?`需${r.exact}人`:`需至少${r.min}人`;}
 function needsTeam(formats){return (formats||[]).some(f=>TEAM_FORMATS.includes(f));}
 function togglePlayerTeam(players,i){return players.map((p,j)=>j===i?{...p,team:p.team==="A"?"B":"A"}:p);}
 const OPT_LABELS={scoring:["計分",[["net","淨桿"],["gross","總桿"]]],
@@ -1936,7 +1945,7 @@ function normalizeDraftState(s){
     return{name:cleanNameText(p.name)||`球員${i+1}`,hcp:Number.isFinite(+p.hcp)?+p.hcp:18,
      team:p.team==="B"?"B":"A",src};});}
   const known=FORMATS.map(f=>f[0]);
-  if(!Array.isArray(s.formats))s.formats=["stroke","net","stableford"];
+  if(!Array.isArray(s.formats))s.formats=[]; // 不預設勾選任何遊戲
   s.formats=[...new Set(s.formats.filter(f=>known.includes(f)))]; // 賽制多選不截斷
   if(!s.fmtOpt||typeof s.fmtOpt!=="object"||Array.isArray(s.fmtOpt))s.fmtOpt={};
   moneyFormats(s).slice(MAX_MONEY_FORMATS).forEach(f=>{ // 舊草稿/匯入若金額超過3種，超出者關閉
@@ -3808,7 +3817,7 @@ function impFuzzyName(name,known){ // 姓名與常用選手差一字時建議帶
  for(const k of known){if(!k||Math.abs(k.length-n.length)>1)continue;
   const d=impEdit(n,k);if(d<=1&&(!best||d<best.d))best={name:k,d,exact:false};}
  return best;}
-if(typeof module!=="undefined")module.exports={COURSE_ZONE_DATA,zoneParSI,DRAFT_KEY,makeDraft,parseDraft,normalizeDraftState,draftHasInput,MAX_FORMATS,MAX_MONEY_FORMATS,moneyFormats,effectiveMoneyFormats,canEnableMoney,TEAM_FORMATS,needsTeam,togglePlayerTeam,FORMAT_OPTIONS,OPT_LABELS,DEFAULT_FORMAT_OPT,defaultFmtOpt,optFor,toggleFormatSelection,formatUsesHandicap,COURSES,courseZones,zoneOptions,toggleZone,swapZones,zoneOrderLabel,holeZoneLabel,holeShortLabel,splitHandicap,receivedArray,allocLabel,handicapDetail,verbalActive,nextGive,verbalGive,verbalReceivedArray,verbalDetail,normalizeRosterEntry,upsertRoster,removeRoster,applyRosterToPlayer,strokesReceived,effectiveHandicaps,capped,stablefordPts,matchResult,normalizePairs,pairsFor,pairLabel,presetPairs,pairReceivedArray,pairNets,duelPairsFor,duelCalc,normalizeSixesOrder,sixesSegments,sixesCalc,sixesBallOf,SIXES_BALL_LABEL,skinsCalc,vegasCalc,vegasHoleTeams,peoriaCalc,olympicCalc,birdieCalc,BIRDIE_TABLE,moneyUnit,moneyModeOf,moneyAlgoLabel,MONEY_HOLE_DESC,pairwiseHoleNet,holeMoneyPoints,settleMoney,isPairwiseFormat,pairwiseNetPoints,netPointsFor,settleMoneyFor,pairwiseDetail,settlementTable,settlementTableText,holeBreakdown,holeBreakdownText,holeBreakdownRawText,whsDifferential,whsIndex,whsRecordDifferential,computeAll,holeData,countbackSegments,rankWithTie,drawHiddenHoles,normalizeHoleList,parseHoleList,peoriaDefaultCount,peoriaHiddenHoles,OLYMPIC_MEDALS,zoneParNote,COURSE_COORDS,haversineKm,inTaiwanArea,nearestCourse,parseParSI,courseSearchLinks,exampleState,scoreMark,scorecardModel,parseImportedText,parseImportedCSV,parseImportedJSON,parseScorecardText,normalizeImported,mergeImportedPages,parseImportedTableRows,parseImportedHTML,impParseScoreTokens,impExtractWords,impWordRows,impFitHoleSeq,impDetectGrid,impWordCandidates,impAssembleGrid,impSolveNine,impPreprocessPixels,impEstimateSkew,impDetectQuad,impWarpPerspective,impShadowNormalize,impCellGray,cleanNameText,impQuality,impLabelKind,impExcludedExactName,impNameSuspect,impFuzzyName,impSisFromHdcp,impMatchCourse,impCourseDate,mergeKnownPlayers,applyPlayerChoice,impDetectGrids,impHoleRowLabels,impStatRowKind,impProjectionAdjust,impScorecardEvidence,impToken,impLineTokens,impParseVerticalText,impParseTransposedText,impParseHolePairsText,impZoneToken};
+if(typeof module!=="undefined")module.exports={COURSE_ZONE_DATA,zoneParSI,DRAFT_KEY,makeDraft,parseDraft,normalizeDraftState,draftHasInput,MAX_FORMATS,MAX_MONEY_FORMATS,moneyFormats,effectiveMoneyFormats,canEnableMoney,TEAM_FORMATS,FORMAT_PLAYER_REQ,formatEligible,formatReqLabel,needsTeam,togglePlayerTeam,FORMAT_OPTIONS,OPT_LABELS,DEFAULT_FORMAT_OPT,defaultFmtOpt,optFor,toggleFormatSelection,formatUsesHandicap,COURSES,courseZones,zoneOptions,toggleZone,swapZones,zoneOrderLabel,holeZoneLabel,holeShortLabel,splitHandicap,receivedArray,allocLabel,handicapDetail,verbalActive,nextGive,verbalGive,verbalReceivedArray,verbalDetail,normalizeRosterEntry,upsertRoster,removeRoster,applyRosterToPlayer,strokesReceived,effectiveHandicaps,capped,stablefordPts,matchResult,normalizePairs,pairsFor,pairLabel,presetPairs,pairReceivedArray,pairNets,duelPairsFor,duelCalc,normalizeSixesOrder,sixesSegments,sixesCalc,sixesBallOf,SIXES_BALL_LABEL,skinsCalc,vegasCalc,vegasHoleTeams,peoriaCalc,olympicCalc,birdieCalc,BIRDIE_TABLE,moneyUnit,moneyModeOf,moneyAlgoLabel,MONEY_HOLE_DESC,pairwiseHoleNet,holeMoneyPoints,settleMoney,isPairwiseFormat,pairwiseNetPoints,netPointsFor,settleMoneyFor,pairwiseDetail,settlementTable,settlementTableText,holeBreakdown,holeBreakdownText,holeBreakdownRawText,whsDifferential,whsIndex,whsRecordDifferential,computeAll,holeData,countbackSegments,rankWithTie,drawHiddenHoles,normalizeHoleList,parseHoleList,peoriaDefaultCount,peoriaHiddenHoles,OLYMPIC_MEDALS,zoneParNote,COURSE_COORDS,haversineKm,inTaiwanArea,nearestCourse,parseParSI,courseSearchLinks,exampleState,scoreMark,scorecardModel,parseImportedText,parseImportedCSV,parseImportedJSON,parseScorecardText,normalizeImported,mergeImportedPages,parseImportedTableRows,parseImportedHTML,impParseScoreTokens,impExtractWords,impWordRows,impFitHoleSeq,impDetectGrid,impWordCandidates,impAssembleGrid,impSolveNine,impPreprocessPixels,impEstimateSkew,impDetectQuad,impWarpPerspective,impShadowNormalize,impCellGray,cleanNameText,impQuality,impLabelKind,impExcludedExactName,impNameSuspect,impFuzzyName,impSisFromHdcp,impMatchCourse,impCourseDate,mergeKnownPlayers,applyPlayerChoice,impDetectGrids,impHoleRowLabels,impStatRowKind,impProjectionAdjust,impScorecardEvidence,impToken,impLineTokens,impParseVerticalText,impParseTransposedText,impParseHolePairsText,impZoneToken};
 </script>
 
 <script>
@@ -3830,7 +3839,7 @@ function purgePrePublicTestData(){
 let state={course:"",date:new Date().toISOString().slice(0,10),
  pars:[4,4,3,5,4,4,3,4,5,4,4,3,5,4,4,3,4,5],sis:[7,3,15,1,9,5,17,11,13,8,4,16,2,10,6,18,12,14],
  players:[{name:"球員1",hcp:18,team:"A",src:"self"},{name:"球員2",hcp:18,team:"B",src:"manual"},{name:"球員3",hcp:18,team:"A",src:"manual"},{name:"球員4",hcp:18,team:"B",src:"manual"}],
- formats:["stroke","net","stableford"],fmtOpt:{},holeDetail:{},holeDetailFormat:null,fmtMsg:"",putts:"off",profile:null,roster:[],rosterOpen:false,rosterEdit:-1,rosterMsg:"",verbal:{enabled:false,strongest:0,gives:[{front:0,back:0},{front:0,back:0},{front:0,back:0},{front:0,back:0}]},verbalOpen:false,
+ formats:[],fmtOpt:{},holeDetail:{},holeDetailFormat:null,fmtMsg:"",putts:"off",profile:null,roster:[],rosterOpen:false,rosterEdit:-1,rosterMsg:"",verbal:{enabled:false,strongest:0,gives:[{front:0,back:0},{front:0,back:0},{front:0,back:0},{front:0,back:0}]},verbalOpen:false,
  scores:[],puttScores:[],scramble:{A:Array(18).fill(null),B:Array(18).fill(null)},hiddenHoles:[],olympicMedals:[],parConflict:"",hole:0,saveMode:"none",courseHoles:18,zoneLabel:"1號洞開球（1-9洞） → 10號洞開球（10-18洞）",playHoles:18,selectedZones:["1號洞開球（1-9洞）","10號洞開球（10-18洞）"],zonesList:["1號洞開球（1-9洞）","10號洞開球（10-18洞）"],tab:"setup",parSource:"",parPasted:false};
 function resetScores(){const n=state.pars.length;state.scores=state.players.map(()=>Array(n).fill(null));state.puttScores=state.players.map(()=>Array(n).fill(null));
  state.scramble={A:Array(n).fill(null),B:Array(n).fill(null)};
@@ -3873,6 +3882,11 @@ function restoreDraft(){
  openFmtConfig=(d.extra&&state.formats.includes(d.extra.openFmtConfig))?d.extra.openFmtConfig:null;
  openResultGame=(d.extra&&state.formats.includes(d.extra.openResultGame))?d.extra.openResultGame:null;
  fmtConfigured=new Set(((d.extra&&d.extra.fmtConfigured)||[]).filter(f=>state.formats.includes(f)));
+ // 舊版預設勾選（比總桿/淨桿/Stableford）且尚未開始記分、也未逐項設定過：視為舊預設而非使用者選擇，清空重選；
+ // 已開始記分或已設定過的草稿照常保留，不動進行中的局。
+ if(!draftHasInput(state)&&!fmtConfigured.size&&state.formats.length===3
+  &&["stroke","net","stableford"].every(f=>state.formats.includes(f))){
+  state.formats=[];openFmtConfig=null;openResultGame=null;}
  renderCourseOptions();
  if(d.extra){$("course").value=d.extra.customCourse||"";$("courseSearch").value=d.extra.courseSearch||"";
   $("cr").value=d.extra.cr||"";$("slope").value=d.extra.slope||"";if($("pcc"))$("pcc").value=d.extra.pcc??"0";}
@@ -4397,7 +4411,7 @@ function wizardFinish(chain){ // 摘要確認完成才算整個設定結束
 function renderWizard(){
  const box=$("wizardBox");if(!box)return;
  if(!fmtWizard||!state.formats.includes(fmtWizard.f)){
-  fmtWizard=null;box.className="wizOverlay";box.innerHTML="";
+  fmtWizard=null;wizRenderedKey=null;box.className="wizOverlay";box.innerHTML="";
   document.body.style.overflow="";return;}
  const f=fmtWizard.f,name=fmtName(f),opt=optFor(state,f);
  const steps=wizardSteps(f);
@@ -4437,6 +4451,11 @@ function renderWizard(){
   <button type="button" onclick="wizardGo(1)">跳過（用預設）</button>
   <button type="button" class="primary" onclick="wizardGo(1)">${idx+1>=steps.length?"選好了，看整體摘要":"選好了，下一項"} →</button></div>`;
  }
+ // 同一項內因勾選洞號、切換分隊等操作重繪時，保留原本捲到的位置，不跳回頁面最上面；
+ // 只有換到下一項／上一步／重新開啟精靈（賽制或項目改變）才從頂端開始看。
+ const wizKey=f+"|"+fmtWizard.stepId;
+ const prevCard=box.querySelector(".wizCard");
+ const keepScroll=(wizRenderedKey===wizKey&&prevCard)?prevCard.scrollTop:0;
  box.className="wizOverlay on";
  box.innerHTML=`<div class="wizCard">
   <div class="wizHead"><h3>${escHtml(name)}・規則逐項設定</h3>
@@ -4445,13 +4464,15 @@ function renderWizard(){
   <div class="wizBar"><i style="width:${pct}%"></i></div>
   ${body}</div>`;
  document.body.style.overflow="hidden";
- const card=box.querySelector(".wizCard");if(card)card.scrollTop=0;}
+ const card=box.querySelector(".wizCard");if(card)card.scrollTop=keepScroll;
+ wizRenderedKey=wizKey;}
 
 function renderSetup(){
+ pruneIneligibleFormats(); // 人數不符的遊戲不讓選：已選者先取消（人數變更/匯入/還原草稿都經這裡）
  $("date").value=state.date; if(!$("courseSelect").options.length)renderCourseOptions();
  const np=$("nplayers");np.innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option ${n===state.players.length?"selected":""}>${n}</option>`).join("");
  np.onchange=()=>{const n=+np.value;while(state.players.length<n)state.players.push({name:"球員"+(state.players.length+1),hcp:18,team:state.players.length%2?"B":"A",src:"manual"});
-  state.players.length=n;syncVerbal();resetScores();renderSetup();};
+  state.players.length=n;syncVerbal();resetScores();renderSetup();renderScore();renderResults();};
  $("parNote").innerHTML=(state.parConflict?`<span class="badge">資料衝突</span> ${escHtml(state.parConflict)}<br>`:"")+
   (state.parPasted?`<span class="badge">使用者貼上</span> 以下帕/SI 為你貼上帶入，請對記分卡核對，仍可逐洞修改。`:state.parSource?`<span class="badge">實際帕/SI</span> 已帶入 ${escHtml(state.course)} ${escHtml(state.zoneLabel)} 帕/SI，請對記分卡核對，仍可逐洞修改。`:`<span class="badge">標準模板</span> 以下非球場實際資料，請依記分卡修改。`);
  $("parTable").innerHTML="<tr><th>洞</th>"+state.pars.map((_,i)=>`<th>${i+1}</th>`).join("")+"</tr>"+
@@ -4477,9 +4498,10 @@ function renderSetup(){
   }).join("");}
  renderVerbal();
  $("puttsSeg").innerHTML=[["off","關"],["on","開"]].map(([v,n])=>`<button class="${state.putts===v?"on":""}" onclick="state.putts='${v}';renderSetup()">${n}</button>`).join("");
- $("formats").innerHTML=FORMATS.map(([k,n])=>`<div class="fmtitem ${openRules.has(k)?"open":""}"><div class="fmtrow"><label><input type=checkbox ${state.formats.includes(k)?"checked":""} onchange="toggleFormat('${k}',this.checked)">${n}</label><button type=button class="rulebtn ${openRules.has(k)?"on":""}" aria-label="${n}規則" onclick="toggleRule('${k}')">?</button></div><div class="rule">${FORMAT_RULES[k]||""}<br><b>金額算法（開「金額結算」後自行選擇，各賽制獨立）：</b>${k==="sixes"
+ $("formats").innerHTML=FORMATS.map(([k,n])=>{const elig=formatEligible(k,state.players.length);
+  return `<div class="fmtitem ${openRules.has(k)?"open":""}${elig?"":" inelig"}"><div class="fmtrow"><label${elig?"":` title="目前${state.players.length}人，${formatReqLabel(k)}，不能選"`}><input type=checkbox ${state.formats.includes(k)?"checked":""} ${elig?"":"disabled"} onchange="toggleFormat('${k}',this.checked)">${n}${elig?"":` <span class="badge">${formatReqLabel(k)}</span>`}</label><button type=button class="rulebtn ${openRules.has(k)?"on":""}" aria-label="${n}規則" onclick="toggleRule('${k}')">?</button></div><div class="rule">${FORMAT_RULES[k]||""}<br><b>金額算法（開「金額結算」後自行選擇，各賽制獨立）：</b>${k==="sixes"
       ?"每段＝贏段隊每人得每段金額、輸段隊每人付（預設每段100元，可調），平段不收付；每洞＝逐洞勝負固定金額（預設每洞100元，可調）——"+(MONEY_HOLE_DESC[k]||"")+"。預設每段。"
-      :"每洞＝該洞勝負固定金額（預設每洞100元，可調），不看分數差多少——"+(MONEY_HOLE_DESC[k]||"")+"；每分＝分數差×每分金額。預設每分（維持現行）。"}</div></div>`).join("");
+      :"每洞＝該洞勝負固定金額（預設每洞100元，可調），不看分數差多少——"+(MONEY_HOLE_DESC[k]||"")+"；每分＝分數差×每分金額。預設每分（維持現行）。"}</div></div>`;}).join("");
  const effMoney=effectiveMoneyFormats(state);
  $("fmtCount").textContent=`已選 ${state.formats.length} 種賽制（可多選，15種都可同時看成績排名）・金額遊戲 ${effMoney.length}/${MAX_MONEY_FORMATS} 種${effMoney.length?"："+effMoney.map(f=>(FORMATS.find(x=>x[0]===f)||[])[1]||f).join("、"):""}`;
  $("fmtMsg").textContent=state.fmtMsg||"";
@@ -4514,7 +4536,21 @@ function renderSetupAnchored(){ // 設定欄位變更後重繪：逐項精靈開
   if(after)window.scrollBy(0,after.getBoundingClientRect().top-top);}}
 function toggleTeamInConfig(i){state.players[i].team=state.players[i].team==="A"?"B":"A";
  renderSetupAnchored();renderScore();renderResults();}
-function toggleFormat(k,on){const r=toggleFormatSelection(state.formats,k,on);
+function pruneIneligibleFormats(){ // 已選但人數不符（無法分隊/不符合該遊戲人數）的遊戲自動取消並告知
+ const bad=state.formats.filter(f=>!formatEligible(f,state.players.length));
+ if(!bad.length)return;
+ state.formats=state.formats.filter(f=>!bad.includes(f));
+ bad.forEach(f=>{fmtConfigured.delete(f);
+  if(openFmtConfig===f)openFmtConfig=null;
+  if(openResultGame===f)openResultGame=null;
+  if(fmtWizard&&fmtWizard.f===f)fmtWizard=null;});
+ state.fmtMsg=`目前${state.players.length}人，已取消人數不符的遊戲：${bad.map(f=>`${fmtName(f)}（${formatReqLabel(f)}）`).join("、")}。`;
+ toast(state.fmtMsg);}
+function toggleFormat(k,on){
+ if(on&&!formatEligible(k,state.players.length)){ // 禁用項的防護（正常情況勾選框已disabled）
+  state.fmtMsg=`「${fmtName(k)}」${formatReqLabel(k)}，目前${state.players.length}人不能選。`;
+  toast(state.fmtMsg);renderSetup();return;}
+ const r=toggleFormatSelection(state.formats,k,on);
  state.formats=r.formats;state.fmtMsg="";
  if(!on&&openFmtConfig===k)openFmtConfig=null;
  if(!on){fmtConfigured.delete(k);if(fmtWizard&&fmtWizard.f===k)fmtWizard=null;}
