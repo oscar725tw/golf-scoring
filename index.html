@@ -126,7 +126,10 @@ button.big.imp{background:#fffbeb;color:#92400e;border:2px solid #b45309}
 .fixRuleRow button{min-height:48px;padding:10px 14px;border:1.5px solid #166534;background:#fff;color:#14532d;border-radius:999px;font-size:15px;font-weight:700}
 .settle{font-size:14px}.settle th{background:#e8f2e9;color:#14532d;padding:8px 3px;font-size:15px}.settle td{padding:8px 3px;line-height:1.4;background:#fff}.settle tbody tr:nth-child(even) td{background:#f4f8f4}.settle .tot td{background:#e8f2e9;font-weight:800;color:#14532d}.settle .pos{color:#166534;font-weight:800}.settle .neg{color:#b42318;font-weight:800}
 #shareView{display:none}html.shareOnly #shareView{display:block}
-html.shareOnly header,html.shareOnly nav,html.shareOnly main{display:none}
+html.shareOnly header,html.shareOnly nav,html.shareOnly main,html.shareOnly .share-row{display:none}
+.share-row{max-width:860px;margin:10px auto 0;padding:0 10px}
+#shareFriendsBtn{width:100%;min-height:52px;border:2px solid #1f7fc1;border-radius:12px;background:#1f7fc1;color:#fff;font-weight:800;font-size:17px;cursor:pointer;padding:12px 16px}
+#shareFriendsBtn:active{opacity:.85}
 #shareView img{width:100%;height:auto;display:block}
 .shareCloseBar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#14532d;color:#fff;padding:12px 14px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));font-size:15px}
 .shareCloseBar button{min-height:48px;padding:10px 18px;border:0;border-radius:10px;background:#fff;color:#14532d;font-size:16px;font-weight:700;flex:none}
@@ -138,6 +141,15 @@ html.shareOnly header,html.shareOnly nav,html.shareOnly main{display:none}
 <div id="shareView"></div>
 <script>if(/^#r=/.test(location.hash))document.documentElement.classList.add("shareOnly");</script>
 <header><h1>⛳ 高爾夫單次賽事記分</h1><small>免登入・資料只存本機・照片不上傳</small><small style="display:block;margin-top:2px">僅供朋友娛樂記分，非賭博平台，不代收不抽成，金額自填自負</small></header>
+<div class="share-row" id="shareRow">
+<button type="button" id="shareFriendsBtn" onclick="copyAppShareLink()">分享給朋友（複製連結）</button>
+</div>
+<script>
+/* 跟「老天爺說了算」天氣一樣：複製分享連結放最前面，只給本人用；公開網站（github.io）上隱藏整列，Muse App 內才顯示 */
+if(/(^|\.)github\.io$/i.test(location.hostname)){
+  document.getElementById("shareRow").style.display="none";
+}
+</script>
 <nav>
 <button data-tab="setup" class="on">開局</button><button data-tab="score">記分</button>
 <button data-tab="result">結果</button><button data-tab="personal">個人</button>
@@ -146,9 +158,27 @@ html.shareOnly header,html.shareOnly nav,html.shareOnly main{display:none}
 <div id="bootMsg" class="card"><b>載入中…</b><p><small>若畫面一直空白，可能是舊草稿格式不相容或瀏覽器擋住本機儲存。請按下方重置（只清草稿，不清個人資料/常用選手/已保存紀錄）。</small></p><p id="bootErr" class="warn"></p><button class="big" style="background:#b91c1c" onclick="resetApp()">清除草稿並重置</button></div>
 <div id="askBox" style="display:none;position:fixed;inset:0;background:rgba(20,40,25,.45);z-index:99;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:420px;width:100%"><p id="askMsg" style="font-size:17px;line-height:1.6;margin:0 0 16px"></p><div style="display:flex;gap:10px"><button id="askNo" style="flex:1;min-height:52px;font-size:17px;border:1px solid #9db3a2;border-radius:12px;background:#fff">取消</button><button id="askYes" style="flex:1;min-height:52px;font-size:17px;border:0;border-radius:12px;background:#166534;color:#fff;font-weight:700">確認</button></div></div></div>
 <div id="wizardBox" class="wizOverlay" role="dialog" aria-modal="true" aria-label="遊戲規則逐項設定"></div>
-<div id="toastBox" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#14532d;color:#fff;padding:14px 20px;border-radius:12px;font-size:16px;z-index:100;max-width:90vw;text-align:center"></div>
+<div id="toastBox" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#14532d;color:#fff;padding:14px 20px;border-radius:12px;font-size:16px;z-index:100;max-width:90vw;text-align:center;overflow-wrap:anywhere"></div>
 <script>
 window.toast=function(m){var t=document.getElementById("toastBox");t.textContent=m;t.style.display="block";clearTimeout(window.__toastT);window.__toastT=setTimeout(function(){t.style.display="none";},2600);};
+window.copyAppShareLink=function(){ /* 跟天氣一樣：複製公開網頁版連結（LINE 加 openExternalBrowser=1 跳外部瀏覽器），貼到 LINE 傳給朋友 */
+ var SHARE_URL="https://oscar725tw.github.io/golf-scoring/?openExternalBrowser=1";
+ var done=function(){toast("已複製，貼到 LINE 傳給朋友即可");};
+ var fallback=function(){
+  var ta=document.createElement("textarea");
+  ta.value=SHARE_URL;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand("copy");}catch(e){}
+  document.body.removeChild(ta);
+  if(ok)done();
+  else toast("複製失敗，請長按手動複製："+SHARE_URL);
+ };
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(SHARE_URL).then(done,fallback);
+ }else fallback();
+};
 window.ask=function(m,cb,yesLabel,noLabel,noCb){var b=document.getElementById("askBox");document.getElementById("askMsg").textContent=m;b.style.display="flex";var y=document.getElementById("askYes"),n=document.getElementById("askNo");y.textContent=yesLabel||"確認";n.textContent=noLabel||"取消";y.onclick=function(){b.style.display="none";cb();};n.onclick=function(){b.style.display="none";if(noCb)noCb();};};
 window.resetApp=function(){try{localStorage.removeItem("golfDraft");}catch(e){}location.reload();};
 window.addEventListener("error",function(e){if(window.__golfBooted)return;var b=document.getElementById("bootErr");if(b)b.textContent="載入錯誤："+(e.message||"未知錯誤")+"，請按上方「清除草稿並重置」。";});
