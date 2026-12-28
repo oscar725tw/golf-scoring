@@ -11,7 +11,7 @@ nav button.on{background:#166534;color:#fff;font-weight:700;border-color:#166534
 main{padding:10px;max-width:860px;margin:auto}section{display:none}section.on{display:block}
 .card{background:#fff;border:1px solid #dde6dd;border-radius:14px;padding:14px;margin:10px 0}
 label{font-size:14px;color:#3f5546}input,select,textarea{font-size:17px;padding:10px;border:1px solid #9db3a2;border-radius:9px;width:100%;font-family:inherit}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.dategrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}#date{font-size:16px;padding:10px 6px}.grid3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr) minmax(0,1fr);gap:6px}input,select{min-width:0;max-width:100%}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.dategrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;align-items:end}.dategrid>div{min-width:0}.dategrid label{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 4px}.dategrid input,.dategrid select{height:48px;min-height:48px}#date{font-size:16px;padding:10px 6px}.grid3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr) minmax(0,1fr);gap:6px}input,select{min-width:0;max-width:100%}
 button{cursor:pointer}.big{width:100%;min-height:54px;padding:16px;font-size:19px;border:0;border-radius:12px;background:#166534;color:#fff;font-weight:700;margin:8px 0}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.seg button{min-height:44px;padding:10px 14px;border:1px solid #166534;background:#fff;color:#14532d;border-radius:999px;font-size:15px}
 .seg button.on{background:#166534;color:#fff;font-weight:700}.seg a{padding:10px 13px;border:1px solid #166534;background:#fff;border-radius:999px;font-size:15px;color:#14532d;text-decoration:none}
@@ -41,12 +41,16 @@ td input{padding:6px;font-size:15px;text-align:center;min-width:44px}
 details{background:#f4f8f4;border:1px solid #dde6dd;border-radius:10px;padding:10px;margin:8px 0}summary{font-weight:700;font-size:17px;cursor:pointer}
 pre{white-space:pre-wrap;font-size:14px;line-height:1.5}.warn{color:#b42318;font-weight:700}.ok{color:#166534;font-weight:700}
 .badge{background:#fef3c7;color:#92400e;border-radius:6px;padding:1px 6px;font-size:12px}
-.playerhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,.7fr);gap:6px;margin:12px 0 2px;align-items:center}
-.playerhead span{font-size:13px;font-weight:800;color:#3f5546;padding:0 2px}
-.playerhead .hcpHead{color:#92400e;text-align:center;background:#fef3c7;border:1.5px solid #d97706;border-radius:7px;padding:3px 2px;font-size:14px}
+.playerhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 84px;gap:6px;margin:12px 0 4px;align-items:end}
+.playerhead span{display:flex;align-items:center;height:26px;font-size:13px;font-weight:800;color:#3f5546;padding:0 2px;white-space:nowrap;overflow:hidden}
+.playerhead .hcpHead{color:#92400e;justify-content:center;background:#fef3c7;border:1.5px solid #d97706;border-radius:7px;padding:0 2px;font-size:14px}
 .hcpInput{background:#fffbeb;border:2px solid #d97706;color:#78350f;font-weight:800;text-align:center}
 .hcpInput:focus{outline:3px solid #f59e0b;outline-offset:1px;background:#fef3c7}
-.labelfield label{display:block;font-size:13px;font-weight:800;margin:0 0 4px;color:#3f5546}
+.labelfield{min-width:0;display:flex;flex-direction:column}
+.labelfield label{display:block;font-size:13px;font-weight:800;line-height:1.3;margin:0 0 4px;color:#3f5546;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.labelfield input,.labelfield select{height:48px;min-height:48px;padding:8px 10px}
+.profilegrid{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;align-items:end}
+.rostergrid{display:grid;grid-template-columns:minmax(0,1fr) 84px 92px;gap:6px;align-items:end}
 .labelfield label.hcpLab{color:#92400e}
 details.verbal{background:#fff7ed;border:2.5px solid #ea580c;border-radius:12px;padding:12px;margin:12px 0}
 details.verbal>summary{color:#9a3412;font-size:18px;line-height:1.45}
@@ -59,7 +63,7 @@ details.verbal.on .verbalTag{background:#c2410c}
 .verbal .strongrow button.on{background:#ea580c;border-color:#ea580c;color:#fff}
 .verbal .vrow{border-bottom-color:#fed7aa}
 .verbal .vstep .vnum{background:#ffedd5;color:#9a3412;border-color:#ea580c}
-.playerrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,.7fr);gap:6px;margin:6px 0;align-items:center}
+.playerrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 84px;gap:6px;margin:6px 0;align-items:center}
 .playerrow select,.playerrow input,.playerrow button{height:44px;min-height:44px;max-height:44px;padding:8px 6px;font-size:16px;width:100%;min-width:0}
 .playerrow button{border:1px solid #9db3a2;border-radius:9px;background:#fff;white-space:nowrap;overflow:hidden}
 .pairrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:6px;margin:6px 0;align-items:center}
@@ -4963,8 +4967,8 @@ function saveProfile(){const name=cleanNameText($("profName").value);if(!name){t
  renderSetup();renderScore();}
 function renderProfile(){
  const p=state.profile;
- const form=`<div class="dategrid"><div class="labelfield"><label for="profName">本人名稱</label><input id="profName" placeholder="本人名稱" aria-label="本人名稱" value="${p?escHtml(p.name):""}"></div>
- <div class="labelfield"><label class="hcpLab" for="profHcp">本人差點（0–54）</label><input id="profHcp" class="hcpInput" type=number min=0 max=54 step="0.1" inputmode="decimal" placeholder="差點0–54（預設18）" aria-label="本人差點（0–54）" onfocus="this.select()" onclick="this.select()" value="${p?p.hcp:DEFAULT_PROFILE_HCP}"></div>
+ const form=`<div class="profilegrid"><div class="labelfield"><label for="profName">本人名稱</label><input id="profName" placeholder="本人名稱" aria-label="本人名稱" value="${p?escHtml(p.name):""}"></div>
+ <div class="labelfield"><label class="hcpLab" for="profHcp">本人差點</label><input id="profHcp" class="hcpInput" type=number min=0 max=54 step="0.1" inputmode="decimal" placeholder="0–54" aria-label="本人差點（0–54）" onfocus="this.select()" onclick="this.select()" value="${p?p.hcp:DEFAULT_PROFILE_HCP}"></div>
 </div>
  <button class="big" onclick="saveProfile()">${p?"更新本人資料":"保存本人資料"}</button>
  ${p?`<button class="big sub" onclick="clearProfile()">清除本人資料（這支手機）</button>`:""}`;
@@ -5053,8 +5057,8 @@ function renderRoster(){
  <summary>常用選手（${state.roster.length}人，點開設定）</summary>
  <p><b>本場球員加入/更新名冊</b></p>${current}
  <p><b>名冊編輯/刪除</b></p>${list}
- <div class="grid3"><div class="labelfield"><label for="rosterName">暱稱</label><input id="rosterName" placeholder="暱稱" value="${editing?escHtml(editing.name):""}"></div>
- <div class="labelfield"><label class="hcpLab" for="rosterHcp">差點（0–54）</label><input id="rosterHcp" class="hcpInput" type=number min=0 max=54 step="0.1" inputmode="decimal" placeholder="差點0–54" aria-label="常用選手差點（0–54）" onfocus="this.select()" onclick="this.select()" value="${editing?editing.hcp:""}"></div>
+ <div class="rostergrid"><div class="labelfield"><label for="rosterName">暱稱</label><input id="rosterName" placeholder="暱稱" value="${editing?escHtml(editing.name):""}"></div>
+ <div class="labelfield"><label class="hcpLab" for="rosterHcp">差點</label><input id="rosterHcp" class="hcpInput" type=number min=0 max=54 step="0.1" inputmode="decimal" placeholder="0–54" aria-label="常用選手差點（0–54）" onfocus="this.select()" onclick="this.select()" value="${editing?editing.hcp:""}"></div>
  <div class="labelfield"><label for="rosterTeam">隊別</label><select id="rosterTeam"><option value="A" ${editing&&editing.team==="A"?"selected":""}>A隊</option><option value="B" ${editing&&editing.team==="B"?"selected":""}>B隊</option></select></div></div>
  <button class="big" onclick="saveRosterEntry()">${editing?"更新這位常用選手":"新增常用選手"}</button>
  ${editing?`<button class="big" style="background:#64748b" onclick="cancelRosterEdit()">取消編輯</button>`:""}
