@@ -4932,7 +4932,7 @@ function focusProfileSetup(){ // 尚未設定本人時，帶使用者到設定�
  if(box)box.scrollIntoView({behavior:"smooth",block:"center"});
  if(input)setTimeout(()=>input.focus(),350);
  toast("尚未設定本人：請先在「設定本人」輸入姓名與差點並保存，再到球員列選「設為本人」");}
-function saveProfile(){const name=cleanNameText($("profName").value);if(!name){toast("請先輸入暱稱");return;}
+function saveProfile(){const name=cleanNameText($("profName").value);if(!name){toast("請先輸入本人名稱");return;}
  const raw=String($("profHcp").value).trim();
  if(raw!==""&&!isValidHcp(raw)){toast("差點須為0–54，未保存，請修正（點欄位會全選，直接打新數字）");
   const el=$("profHcp");el.focus();el.select();return;} // 超範圍擋下不存
@@ -4945,7 +4945,7 @@ function saveProfile(){const name=cleanNameText($("profName").value);if(!name){t
  renderSetup();renderScore();}
 function renderProfile(){
  const p=state.profile;
- const form=`<div class="grid3"><input id="profName" placeholder="暱稱" value="${p?escHtml(p.name):""}">
+ const form=`<div class="grid3"><input id="profName" placeholder="本人名稱" aria-label="本人名稱" value="${p?escHtml(p.name):""}">
  <input id="profHcp" class="hcpInput" type=number min=0 max=54 step="0.1" inputmode="decimal" placeholder="差點0–54（預設18）" aria-label="本人差點（0–54）" onfocus="this.select()" onclick="this.select()" value="${p?p.hcp:DEFAULT_PROFILE_HCP}">
  <select id="profTeam"><option value="A" ${p&&p.team==="A"?"selected":""}>A隊</option><option value="B" ${p&&p.team==="B"?"selected":""}>B隊</option></select></div>
  <button class="big" onclick="saveProfile()">${p?"更新本人資料":"保存本人資料"}</button>
