@@ -4896,19 +4896,19 @@ function loadProfile(){ // 本人姓名只讀這支手機儲存的資料，程�
  try{const p=JSON.parse(store.get("golfProfile")||"null");
   const name=cleanNameText(p&&p.name);
   if(!name)return null;
-  const team=p.team==="B"?"B":"A";
   let hcp=p.hcp!=null&&String(p.hcp).trim()!==""&&Number.isFinite(+p.hcp)?+p.hcp:DEFAULT_PROFILE_HCP;
   // 差點超範圍（0–54外，如輸入接續變183）一律改回預設18並寫回；球員本人列隨syncSelfFromProfile同步18
   if(!isValidHcp(hcp)){hcp=DEFAULT_PROFILE_HCP;
-   store.set("golfProfile",JSON.stringify({name,hcp,team}));
+   store.set("golfProfile",JSON.stringify({name,hcp}));
    store.set(PROFILE_HCP_FIX_KEY,"1");}
   // 舊版空白差點保存會存成0、球員列卻是預設18：已存0一次性校正為預設18並寫回，
   // 之後使用者親自改任何值（含明確填0）都不再校正（saveProfile/editPlayerHcp會設此標記）
   if(!store.get(PROFILE_HCP_FIX_KEY)){
    if(hcp===0){hcp=DEFAULT_PROFILE_HCP;
-    store.set("golfProfile",JSON.stringify({name,hcp,team}));}
+    store.set("golfProfile",JSON.stringify({name,hcp}));}
    store.set(PROFILE_HCP_FIX_KEY,"1");}
-  return{name,hcp,team};
+  if(p.team!=null)store.set("golfProfile",JSON.stringify({name,hcp})); // 舊版本人隊別移除：只留名稱＋差點
+  return{name,hcp};
  }catch(e){return null;}}
 function syncSelfFromProfile(){ // 只帶入儲存姓名＋差點到使用者明確「設為本人」的那一列；同名不自動指定、不自動塞第一列
  if(!state.profile)return -1;
@@ -4937,7 +4937,7 @@ function saveProfile(){const name=cleanNameText($("profName").value);if(!name){t
  if(raw!==""&&!isValidHcp(raw)){toast("差點須為0–54，未保存，請修正（點欄位會全選，直接打新數字）");
   const el=$("profHcp");el.focus();el.select();return;} // 超範圍擋下不存
  const hcp=raw===""?DEFAULT_PROFILE_HCP:+raw; // 空白用預設18不存0；明確填0照0
- state.profile={name,hcp,team:$("profTeam").value};
+ state.profile={name,hcp};
  store.set("golfProfile",JSON.stringify(state.profile));
  store.set(PROFILE_HCP_FIX_KEY,"1"); // 使用者親自保存的值不再被一次性校正改掉
  const idx=syncSelfFromProfile(); // 修改本人差點同步已設為本人的球員列
@@ -4945,13 +4945,13 @@ function saveProfile(){const name=cleanNameText($("profName").value);if(!name){t
  renderSetup();renderScore();}
 function renderProfile(){
  const p=state.profile;
- const form=`<div class="grid3"><input id="profName" placeholder="本人名稱" aria-label="本人名稱" value="${p?escHtml(p.name):""}">
+ const form=`<div class="dategrid"><input id="profName" placeholder="本人名稱" aria-label="本人名稱" value="${p?escHtml(p.name):""}">
  <input id="profHcp" class="hcpInput" type=number min=0 max=54 step="0.1" inputmode="decimal" placeholder="差點0–54（預設18）" aria-label="本人差點（0–54）" onfocus="this.select()" onclick="this.select()" value="${p?p.hcp:DEFAULT_PROFILE_HCP}">
- <select id="profTeam"><option value="A" ${p&&p.team==="A"?"selected":""}>A隊</option><option value="B" ${p&&p.team==="B"?"selected":""}>B隊</option></select></div>
+</div>
  <button class="big" onclick="saveProfile()">${p?"更新本人資料":"保存本人資料"}</button>
  ${p?`<button class="big sub" onclick="clearProfile()">清除本人資料（這支手機）</button>`:""}`;
  const selfIdx=p?state.players.findIndex(x=>x.src==="self"): -1;
- $("profileBox").innerHTML=p?`<details><summary>本人資料（只存這支手機${selfIdx>=0?`・已設為球員${selfIdx+1}`:"・尚未設入本場"}）：${escHtml(p.name)}・差點${p.hcp}・${p.team}隊（點開修改／清除）</summary>${form}</details>`
+ $("profileBox").innerHTML=p?`<details><summary>本人資料（只存這支手機${selfIdx>=0?`・已設為球員${selfIdx+1}`:"・尚未設入本場"}）：${escHtml(p.name)}・差點${p.hcp}（點開修改／清除）</summary>${form}</details>`
   :form;
 }
 function loadRoster(){try{const r=JSON.parse(store.get("golfRoster")||"[]");
