@@ -344,7 +344,7 @@ window.addEventListener("error",function(e){if(window.__golfBooted)return;var b=
 <button class="big" onclick="downloadJSON()">下載 JSON</button></div><div id="exportBox"></div>
 <h3>紀錄保存</h3><div class="seg" id="saveSeg"></div>
 <button class="big" onclick="saveRecord()">依上方選擇保存本場</button>
-<p id="saveMsg"></p><h3>開新場</h3><details><summary>資料清除說明</summary><p><small>新開一場＝全清上一場：遊戲勾選、逐項規則、球員成績、球場選擇全部清除，不留上次紀錄；本人資料、常用選手與已保存紀錄保留。每次重新開啟時，只要有上次記錄（已設定球場／球員／賽制，或已輸入成績），會先問「接續上次記錄／開新的一局」並附上次記錄摘要，不默默清掉也不默默還原；完全空白時直接以新場開始。結算完成、保存或下載後，按下方按鈕一鍵開新場。</small></p></details><button class="big" style="background:#b91c1c" onclick="clearDraft()">開新場（清除上一場）</button></div>
+<p id="saveMsg"></p><h3>開新場</h3><details><summary>資料清除說明</summary><p><small>新開一場＝全清上一場：遊戲勾選、逐項規則、球員成績、球場選擇全部清除，不留上次紀錄；本人資料、常用選手與已保存紀錄保留。每次重新開啟時，只要有上次記錄（已設定球場／球員／賽制，或已輸入成績），初始畫面先顯示空白開局並問「接續上次記錄／開新的一局」，選接續才載入上次內容，不默默清掉也不默默還原；完全空白時直接以新場開始。結算完成、保存或下載後，按下方按鈕一鍵開新場。</small></p></details><button class="big" style="background:#b91c1c" onclick="clearDraft()">開新場（清除上一場）</button></div>
 <div class="card"><h3>常用選手設定（紀錄產生後）</h3><div id="rosterBox"></div></div>
 </section>
 
@@ -406,7 +406,7 @@ window.addEventListener("error",function(e){if(window.__golfBooted)return;var b=
 "use strict";
 // 分類原則（專家討論定版，依對戰結構分，不依名稱）：
 // 個人賽=每人自己成績排名（無固定配對、無分隊）；
-// 對戰／抓球=指定配對一對一、逐洞抓洞，及抓鳥/抓帕/抓柏忌逐人對賭（Yang指定歸對戰類）；團體賽=分隊對抗；附加遊戲=與主賽同時玩的side game（金銀銅鐵/抓蛇）。
+// 對戰／抓球=指定配對一對一、逐洞抓洞，及抓鳥/抓帕/抓柏忌逐人對賭（使用者指定歸對戰類）；團體賽=分隊對抗；附加遊戲=與主賽同時玩的side game（金銀銅鐵/抓蛇）。
 // 查證（2026-12-28官網玩法頁）：金銀銅鐵獎牌條件由球友約定判定、Par+2門檻，未限定推桿；
 // 抓蛇觸發為OB/下水/沙坑/三推/罰桿五種事件，三推只是其一——兩者皆非推桿專屬附加遊戲，不標推桿。
 const FORMAT_CATEGORIES=[
@@ -1512,7 +1512,7 @@ function moneyModeOf(opt,key){ // 每洞 hole／每分 point（拉斯舊 vegasSe
 function moneyUnit(opt,key){ // 每洞算法以「每洞金額」（預設100，可調）為單位；每分算法以「每分金額」為單位
   if(moneyModeOf(opt,key)==="hole")return Math.max(1,Math.round(+(opt&&opt.perHole)||0))||100;
   return Math.max(1,Math.round(+(opt&&opt.perPoint)||0))||1;}
-// 輸家封頂（2026-12-28 Yang更正，取代舊贏家封頂）：每種遊戲以自己賭注（每分/每洞/每段/每人金額）×倍數
+// 輸家封頂（2026-12-28 使用者更正，取代舊贏家封頂）：每種遊戲以自己賭注（每分/每洞/每段/每人金額）×倍數
 // 為每位輸家最多付的金額，最後結算時套用。例：賭注100元、封頂5倍＝輸家最多付500元。
 // 未超額的輸家金額不變；超額輸家只付封頂金額（不因取整再變動）；贏家合計因此變少，
 // 不只一位贏家時依原應拿比例少拿（單一贏家就由他全額少拿），以賭注為一單位、最大餘數法分配，
@@ -2571,7 +2571,7 @@ function draftHasInput(state){
   const anyMedal=(state.olympicMedals||[]).some(m=>m&&Object.values(m).some(v=>v!=null));
   return anyScore||anyPutt||anyScramble||anyMedal||(state.hole||0)>0;
 }
-// 上次記錄判定（Yang 2027-01-01：每次開啟先問接續上次記錄或開新的一局）：
+// 上次記錄判定（使用者 2027-01-01：每次開啟先問接續上次記錄或開新的一局）：
 // 只要設定過任何東西——球場、球員、賽制、口頭讓分、成績——都算上次記錄，開啟先詢問，
 // 不默默清掉也不默默還原；完全空白的預設草稿（開啟自動存的那份）不算，直接開新局不跳假選項。
 function draftHasRecord(state,extra){
@@ -4826,11 +4826,16 @@ const __memStore={};
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return k in __memStore?__memStore[k]:null;}},
  set(k,v){try{localStorage.setItem(k,v);}catch(e){__memStore[k]=String(v);}},
  remove(k){try{localStorage.removeItem(k);}catch(e){delete __memStore[k];}}};
-// 公開版首次開啟：清掉公開前測試留下的草稿/個人/常用選手/紀錄，乾淨狀態開始；
-// 之後使用者自己存的資料照常保留（標記存在就不再清）。
-const PUBLIC_CLEAN_KEY="golfPublicCleanV1";
+// 公開網頁版（github.io，給朋友的版本）不帶任何既有紀錄：
+// 首次開啟新版時清掉這支手機在公開版留下的草稿/本人/常用選手/已保存紀錄，
+// 初始畫面就是乾淨開局，不顯示任何人的打球內容。
+// 只清公開版；Muse App 內版本（本人紀錄所在）完全不受影響。
+// 之後朋友自己在公開版存的資料照常保留（標記存在就不再清）。
+const IS_PUBLIC_WEB=/(^|\.)github\.io$/i.test(location.hostname);
+const PUBLIC_CLEAN_KEY="golfPublicCleanV2";
 function purgePrePublicTestData(){
  try{
+  if(!IS_PUBLIC_WEB)return false;
   if(store.get(PUBLIC_CLEAN_KEY))return false;
   ["golfDraft","golfProfile","golfRoster","golfRecords"].forEach(k=>store.remove(k));
   store.set(PUBLIC_CLEAN_KEY,"1");
@@ -4873,12 +4878,27 @@ function restoreDraft(){
  let raw=null;try{raw=store.get(DRAFT_KEY);}catch(e){}
  const d=parseDraft(raw);
  if(!d){if(raw)store.remove(DRAFT_KEY);return false;} // 舊版/損壞草稿自動清除重開
- // 開啟原則（Yang 2027-01-01）：每次開啟只要有上次記錄（設定過球場/球員/賽制，
+ // 開啟原則（使用者 2027-01-01）：每次開啟只要有上次記錄（設定過球場/球員/賽制，
  // 或已輸入成績），先詢問接續上次記錄或開新的一局，不默默清掉也不默默還原；
  // 開新的一局＝全清上一場（遊戲勾選、逐項規則、球員成績、球場選擇都不留），
  // 只保留本人/常用選手/已保存紀錄。完全空白的預設草稿不算上次記錄，直接開新局。
  if(d.state.exampleLoaded){store.remove(DRAFT_KEY);return false;} // 舊版範例草稿直接清除，開啟回開局頁
  if(!draftHasRecord(d.state,d.extra)){store.remove(DRAFT_KEY);return false;}
+ // 初始畫面不顯示上次打球內容：先渲染乾淨空白開局頁（restoring期間不存草稿，
+ // 不會覆蓋上次記錄），使用者選「接續上次記錄」才把草稿載入畫面。
+ try{
+  restoring=true;
+  renderZonePicker();renderSetup();renderScore();showTab("setup");
+ }catch(e){restoring=false;}
+ // 公開網頁版詢問框不列上次內容（日期/球場/球員/進度都不顯示），只問接續或開新局；
+ // Muse App 內版本附摘要，讓本人看清楚接續的是哪一局。
+ ask(IS_PUBLIC_WEB
+  ?"要接續上次記錄，還是開新的一局？\n\n接續＝回到離開時那一頁。\n開新局＝清除上次記錄。"
+  :"要接續上次記錄，還是開新的一局？\n\n"+draftSummaryText(d)+
+   "\n\n接續＝回到離開時那一頁。\n開新局＝清除上次記錄（本人、常用選手、已保存紀錄保留）。",
+  function(){applyRestoredDraft(d);},"接續上次記錄","開新的一局",startNewGame);
+ return true;}
+function applyRestoredDraft(d){ // 使用者選接續後才載入上次記錄到畫面
  try{
  restoring=true;
  const keep={profile:state.profile,roster:state.roster};
@@ -4900,12 +4920,8 @@ function restoreDraft(){
  showTab(d.tab||"setup");
  if(state.tab==="result")renderResults();if(state.tab==="personal")renderPersonal();
  restoring=false;dirty=true;
- // 每次開啟先問：接續上次記錄（回到離開時那一頁/那一洞），或開新的一局（清除上次記錄）
- ask("要接續上次記錄，還是開新的一局？\n\n"+draftSummaryText(d)+
-  "\n\n接續＝回到離開時那一頁。\n開新局＝清除上次記錄（本人、常用選手、已保存紀錄保留）。",
-  function(){toast("接續上次記錄");},"接續上次記錄","開新的一局",startNewGame);
- return true;
- }catch(e){restoring=false;store.remove(DRAFT_KEY);return false;}}
+ toast("接續上次記錄");
+ }catch(e){restoring=false;store.remove(DRAFT_KEY);location.reload();}}
 function clearDraft(){ask("開新場並清除上一場？遊戲勾選、逐項規則、球員成績、球場選擇將全部清除，尚未保存的本場成績會刪除。本人資料、常用選手與已保存紀錄不受影響。",
  startNewGame,"開新場清除","取消");}
 
