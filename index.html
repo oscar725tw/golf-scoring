@@ -159,6 +159,26 @@ html.shareOnly header,html.shareOnly nav,html.shareOnly main,html.shareOnly .sha
 .feedback-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:56px;padding:14px 18px;margin:10px 0 4px;border-radius:12px;border:2px solid #166534;background:#fff;color:#14532d;font-weight:800;font-size:18px;text-decoration:none}
 .feedback-btn svg{flex:0 0 auto}.feedback-btn:active{opacity:.85}
 .feedback-btn:focus-visible{outline:3px solid #0369a1;outline-offset:2px}
+nav a.refbtn{flex:1;min-height:48px;padding:12px 4px;font-size:16px;border:1px solid #1e293b;border-radius:10px;background:#1e293b;color:#fbbf24;font-weight:800;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+nav a.refbtn:active{opacity:.85}
+#refereeOverlay{display:none;position:fixed;inset:0;z-index:120;background:#0f172a;flex-direction:column}
+#refereeOverlay.on{display:flex}
+html.shareOnly #refereeOverlay{display:none}
+.refHead{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1e293b;color:#f8fafc;padding:10px 12px}
+.refHead b{font-size:17px;color:#fbbf24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.refHead button{flex:none;min-height:48px;padding:10px 18px;border:0;border-radius:10px;background:#fbbf24;color:#1e293b;font-size:16px;font-weight:800;cursor:pointer}
+#refereeFrame{flex:1;width:100%;border:0;background:#fff;min-height:0}
+.refFoot{background:#1e293b;color:#cbd5e1;font-size:13px;line-height:1.5;padding:8px 12px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));text-align:center}
+.refFoot a{color:#fbbf24;font-weight:700}
+/* 詢問框（接續上次／開新局等）：內容再長也不能把按鈕推到畫面外——
+   卡片限高、訊息區自己捲動、按鈕列固定在卡片底部永遠看得到按得到 */
+#askBox{display:none;position:fixed;inset:0;background:rgba(20,40,25,.45);z-index:99;align-items:center;justify-content:center;padding:12px;padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.askCard{background:#fff;border-radius:16px;padding:18px;max-width:420px;width:100%;display:flex;flex-direction:column;max-height:calc(100vh - 24px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:calc(100dvh - 24px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#askMsg{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:16px;line-height:1.55;margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.askBtns{flex:none;display:flex;gap:10px;padding-top:14px;margin-top:14px;border-top:1px solid #e5eee2}
+.askBtns button{flex:1;min-height:56px;font-size:17px;border-radius:12px;padding:8px 4px}
+#askNo{border:1px solid #9db3a2;background:#fff;color:#1c2b21}
+#askYes{border:0;background:#166534;color:#fff;font-weight:700}
 </style></head><body>
 <div id="shareView"></div>
 <script>if(/^#r=/.test(location.hash))document.documentElement.classList.add("shareOnly");</script>
@@ -174,11 +194,11 @@ if(/(^|\.)github\.io$/i.test(location.hostname)){
 </script>
 <nav>
 <button data-tab="setup" class="on">開局</button><button data-tab="score">記分</button>
-<button data-tab="result">結果</button><button data-tab="personal">個人</button>
+<button data-tab="result">結果</button><button data-tab="personal">個人</button><a class="refbtn" id="refereeBtn" href="../gao-er-fu-cai-pan/" onclick="return openReferee(event)" aria-label="開啟裁判（球場包青天），記分畫面保留在底下">⚖ 裁判</a>
 </nav>
 <main>
 <div id="bootMsg" class="card"><b>載入中…</b><p><small>若畫面一直空白，可能是舊草稿格式不相容或瀏覽器擋住本機儲存。請按下方重置（只清草稿，不清個人資料/常用選手/已保存紀錄）。</small></p><p id="bootErr" class="warn"></p><button class="big" style="background:#b91c1c" onclick="resetApp()">清除草稿並重置</button></div>
-<div id="askBox" style="display:none;position:fixed;inset:0;background:rgba(20,40,25,.45);z-index:99;align-items:center;justify-content:center;padding:20px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:420px;width:100%"><p id="askMsg" style="font-size:17px;line-height:1.6;margin:0 0 16px"></p><div style="display:flex;gap:10px"><button id="askNo" style="flex:1;min-height:52px;font-size:17px;border:1px solid #9db3a2;border-radius:12px;background:#fff">取消</button><button id="askYes" style="flex:1;min-height:52px;font-size:17px;border:0;border-radius:12px;background:#166534;color:#fff;font-weight:700">確認</button></div></div></div>
+<div id="askBox" role="dialog" aria-modal="true" aria-label="詢問"><div class="askCard"><p id="askMsg"></p><div class="askBtns"><button id="askNo">取消</button><button id="askYes">確認</button></div></div></div>
 <div id="wizardBox" class="wizOverlay" role="dialog" aria-modal="true" aria-label="遊戲規則逐項設定"></div>
 <div id="toastBox" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#14532d;color:#fff;padding:14px 20px;border-radius:12px;font-size:16px;z-index:100;max-width:90vw;text-align:center;overflow-wrap:anywhere"></div>
 <script>
@@ -201,13 +221,13 @@ window.copyAppShareLink=function(){ /* 跟天氣一樣：複製公開網頁版�
   navigator.clipboard.writeText(SHARE_URL).then(done,fallback);
  }else fallback();
 };
-window.ask=function(m,cb,yesLabel,noLabel,noCb){var b=document.getElementById("askBox");document.getElementById("askMsg").textContent=m;b.style.display="flex";var y=document.getElementById("askYes"),n=document.getElementById("askNo");y.textContent=yesLabel||"確認";n.textContent=noLabel||"取消";y.onclick=function(){b.style.display="none";cb();};n.onclick=function(){b.style.display="none";if(noCb)noCb();};};
+window.ask=function(m,cb,yesLabel,noLabel,noCb){var b=document.getElementById("askBox"),msg=document.getElementById("askMsg");msg.textContent=m;msg.scrollTop=0;b.style.display="flex";var y=document.getElementById("askYes"),n=document.getElementById("askNo");y.textContent=yesLabel||"確認";n.textContent=noLabel||"取消";y.onclick=function(){b.style.display="none";cb();};n.onclick=function(){b.style.display="none";if(noCb)noCb();};};
 window.resetApp=function(){try{localStorage.removeItem("golfDraft");}catch(e){}location.reload();};
 window.addEventListener("error",function(e){if(window.__golfBooted)return;var b=document.getElementById("bootErr");if(b)b.textContent="載入錯誤："+(e.message||"未知錯誤")+"，請按上方「清除草稿並重置」。";});
 </script>
 <section id="setup" class="on">
 <div class="guide"><b>第一次使用：</b>① 選球場（或匯入成績）→ ② 填球員與差點 → ③ 勾賽制——新勾選的遊戲從預設開始（選中＝預設，不留上次選項），逐項跳出規則設定，逐項選完（或跳過用預設）、確認整體摘要，才算設定完成；結果頁也可回去修正規則並即時重算。最後按「開始記分」。
-<details><summary>隱私與保存</summary><p><small>免登入、無帳號。照片只在你的手機瀏覽器內辨識，不會上傳到任何伺服器；第一次辨識需連網下載辨識引擎，之後瀏覽器會快取。草稿、個人資料與紀錄只存在這支手機的瀏覽器，清瀏覽器快取會消失，重要成績請下載圖檔或備份。預設不保留本場紀錄，保存方式在結果頁選擇。QR 分享只把結果圖需要的球員、桿數與結算編進連結，不經伺服器，掃碼只顯示那張圖；連結被轉傳的人都看得到圖上內容。新開一場會全清上一場（勾選／規則／成績／球場），只保留本人、常用選手與已保存紀錄；上一場已輸入成績時，重新開啟會先問繼續上一場或開新場清除。</small></p></details></div>
+<details><summary>隱私與保存</summary><p><small>免登入、無帳號。照片只在你的手機瀏覽器內辨識，不會上傳到任何伺服器；第一次辨識需連網下載辨識引擎，之後瀏覽器會快取。草稿、個人資料與紀錄只存在這支手機的瀏覽器，清瀏覽器快取會消失，重要成績請下載圖檔或備份。預設不保留本場紀錄，保存方式在結果頁選擇。QR 分享只把結果圖需要的球員、桿數與結算編進連結，不經伺服器，掃碼只顯示那張圖；連結被轉傳的人都看得到圖上內容。新開一場會全清上一場（勾選／規則／成績／球場），只保留本人、常用選手與已保存紀錄；每次重新開啟時，只要有上次記錄（已設定球場／球員／賽制或已輸入成績），會先問接續上次記錄或開新的一局，不會默默清掉或默默還原，完全空白時直接開新局。</small></p></details></div>
 <div id="lineBar" class="linebar" style="display:none">你正在 LINE 內建瀏覽器開啟：拍照、定位與下載可能受限。建議點右上角「⋯」→「以預設瀏覽器開啟」再使用；成績圖下載失敗時，可長按圖片保存。</div>
 <script>if(/Line\//i.test(navigator.userAgent||""))document.getElementById("lineBar").style.display="block";</script>
 <button class="big imp" onclick="toggleImportPanel()">⬆ 匯入成績（照相／截圖／檔案／網址）</button>
@@ -324,7 +344,7 @@ window.addEventListener("error",function(e){if(window.__golfBooted)return;var b=
 <button class="big" onclick="downloadJSON()">下載 JSON</button></div><div id="exportBox"></div>
 <h3>紀錄保存</h3><div class="seg" id="saveSeg"></div>
 <button class="big" onclick="saveRecord()">依上方選擇保存本場</button>
-<p id="saveMsg"></p><h3>開新場</h3><details><summary>資料清除說明</summary><p><small>新開一場＝全清上一場：遊戲勾選、逐項規則、球員成績、球場選擇全部清除，不留上次紀錄；本人資料、常用選手與已保存紀錄保留。重新開啟時若上一場還沒輸入成績，直接以新場開始；若已輸入成績，會先問「繼續上一場／開新場清除」，不默默清掉。結算完成、保存或下載後，按下方按鈕一鍵開新場。</small></p></details><button class="big" style="background:#b91c1c" onclick="clearDraft()">開新場（清除上一場）</button></div>
+<p id="saveMsg"></p><h3>開新場</h3><details><summary>資料清除說明</summary><p><small>新開一場＝全清上一場：遊戲勾選、逐項規則、球員成績、球場選擇全部清除，不留上次紀錄；本人資料、常用選手與已保存紀錄保留。每次重新開啟時，只要有上次記錄（已設定球場／球員／賽制，或已輸入成績），會先問「接續上次記錄／開新的一局」並附上次記錄摘要，不默默清掉也不默默還原；完全空白時直接以新場開始。結算完成、保存或下載後，按下方按鈕一鍵開新場。</small></p></details><button class="big" style="background:#b91c1c" onclick="clearDraft()">開新場（清除上一場）</button></div>
 <div class="card"><h3>常用選手設定（紀錄產生後）</h3><div id="rosterBox"></div></div>
 </section>
 
@@ -347,6 +367,40 @@ window.addEventListener("error",function(e){if(window.__golfBooted)return;var b=
 </div>
 </section>
 </main>
+<div id="refereeOverlay" role="dialog" aria-modal="true" aria-label="裁判（球場包青天）">
+<div class="refHead"><b>⚖ 球場包青天・裁判</b><button type="button" onclick="closeReferee()">✕ 回記分</button></div>
+<iframe id="refereeFrame" title="球場包青天（高爾夫裁判）"></iframe>
+<div class="refFoot">記分畫面保留在底下，按「回記分」即回到原洞次，分數不變。畫面若一直空白，<a id="refereeDirect" href="../gao-er-fu-cai-pan/">點此直接開啟裁判</a>（分數已自動保存，之後回記分 App 會接續）。</div>
+</div>
+<script>
+/* 裁判入口：球場包青天是另一個 Space、無公開網址，只能在 Muse App 內以同源相對路徑開啟；
+   公開網站（github.io，給朋友的版本）隱藏按鈕，跟上方分享列同一原則。
+   用覆蓋層 iframe 開，記分頁面不卸載，關閉即回原畫面；草稿本來就即時存本機。 */
+(function(){
+ var btn=document.getElementById("refereeBtn");
+ if(/(^|\.)github\.io$/i.test(location.hostname)){ if(btn)btn.style.display="none"; return; }
+ function refereeUrl(){
+  var p=location.pathname.replace(/index\.html$/,"");
+  if(p.charAt(p.length-1)!=="/")p+="/";
+  return p+"../gao-er-fu-cai-pan/";
+ }
+ var direct=document.getElementById("refereeDirect");
+ if(direct)direct.href=refereeUrl();
+ if(btn)btn.href=refereeUrl();
+ window.openReferee=function(e){
+  if(e)e.preventDefault();
+  var ov=document.getElementById("refereeOverlay"),fr=document.getElementById("refereeFrame");
+  if(!fr.getAttribute("src"))fr.setAttribute("src",refereeUrl());
+  ov.classList.add("on");
+  document.body.style.overflow="hidden";
+  return false;
+ };
+ window.closeReferee=function(){
+  document.getElementById("refereeOverlay").classList.remove("on");
+  document.body.style.overflow="";
+ };
+})();
+</script>
 
 <script id="core">
 "use strict";
@@ -2516,6 +2570,56 @@ function draftHasInput(state){
   const anyScramble=["A","B"].some(t=>((state.scramble||{})[t]||[]).some(v=>v!=null));
   const anyMedal=(state.olympicMedals||[]).some(m=>m&&Object.values(m).some(v=>v!=null));
   return anyScore||anyPutt||anyScramble||anyMedal||(state.hole||0)>0;
+}
+// 上次記錄判定（Yang 2027-01-01：每次開啟先問接續上次記錄或開新的一局）：
+// 只要設定過任何東西——球場、球員、賽制、口頭讓分、成績——都算上次記錄，開啟先詢問，
+// 不默默清掉也不默默還原；完全空白的預設草稿（開啟自動存的那份）不算，直接開新局不跳假選項。
+function draftHasRecord(state,extra){
+  if(!state)return false;
+  if(draftHasInput(state))return true;
+  if(cleanNameText(state.course)||state.parSource||state.parPasted||state.parConflict)return true;
+  if((state.formats||[]).length||state.holeDetailFormat)return true;
+  const players=state.players||[];
+  if(players.length!==4)return true;
+  if(players.some((p,i)=>!p||p.name!==`球員${i+1}`||+p.hcp!==18||
+    (p.src&&p.src!=="manual")||p.team!==(i%2?"B":"A")))return true;
+  const pars=state.pars||[],sis=state.sis||[];
+  const tPars=pars.length===9?[4,4,3,5,4,4,3,4,5]:[4,4,3,5,4,4,3,4,5,4,4,3,5,4,4,3,4,5];
+  const tSis=sis.length===9?[4,2,8,1,5,3,9,6,7]:[7,3,15,1,9,5,17,11,13,8,4,16,2,10,6,18,12,14];
+  if(pars.some((v,i)=>+v!==tPars[i])||sis.some((v,i)=>+v!==tSis[i]))return true;
+  const defZones=["1號洞開球（1-9洞）","10號洞開球（10-18洞）"];
+  const zones=state.selectedZones||[];
+  if(zones.length!==2||zones.some((z,i)=>z!==defZones[i]))return true;
+  if((state.zonesList||[]).length>2||(state.playHoles&&+state.playHoles!==18))return true;
+  if(state.putts==="on"||(state.saveMode&&state.saveMode!=="none"))return true;
+  const vb=state.verbal||{};
+  if(vb.enabled||(vb.strongest||0)>0||(vb.gives||[]).some(g=>g&&((+g.front||0)>0||(+g.back||0)>0)))return true;
+  const ex=extra||{};
+  if(cleanNameText(ex.customCourse))return true;
+  if(String(ex.cr??"").trim()||String(ex.slope??"").trim())return true;
+  const pcc=String(ex.pcc??"").trim();
+  if(pcc&&pcc!=="0")return true;
+  return false;
+}
+// 開啟詢問附的上次記錄摘要：讓使用者看清楚接續的是哪一局再選
+function draftSummaryText(d){
+  const s=(d&&d.state)||{},lines=[];
+  lines.push(`${s.date||""}・${cleanNameText(s.course)||"未選球場"}`);
+  const names=(s.players||[]).map(p=>p&&p.name).filter(Boolean);
+  if(names.length)lines.push(`球員：${names.join("、")}`);
+  const fmts=(s.formats||[]).map(f=>(FORMATS.find(x=>x[0]===f)||[])[1]||f);
+  lines.push(`賽制：${fmts.length?fmts.join("、"):"未選"}`);
+  const n=(s.pars||[]).length||18;
+  let played=0;
+  for(let h=0;h<n;h++){
+    const any=(s.scores||[]).some(r=>r&&r[h]!=null)||
+      ["A","B"].some(t=>s.scramble&&Array.isArray(s.scramble[t])&&s.scramble[t][h]!=null);
+    if(any)played++;
+  }
+  lines.push(played?`進度：已記 ${played} 洞，停在第 ${(s.hole||0)+1} 洞`:"進度：尚未記分（設定到一半）");
+  const t=d&&d.savedAt?new Date(d.savedAt):null;
+  if(t&&!isNaN(t))lines.push(`最後儲存：${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")}`);
+  return lines.join("\n");
 }
 // ===== 匯入成績解析（拍照/截圖OCR、iCaddie連結表格、CSV、JSON、文字檔）純函數供測試 =====
 // 辨識邏輯：先定位姓名列與HOLE洞號列建立座標格線，再依姓名列×洞號欄交叉格逐格辨識；
@@ -4704,7 +4808,7 @@ function chooseResultShare(data,maxTokenLength){
   if(!last.over)return last;}
  return last;
 }
-if(typeof module!=="undefined")module.exports={COURSE_ZONE_DATA,zoneParSI,DRAFT_KEY,makeDraft,parseDraft,normalizeDraftState,draftHasInput,MAX_FORMATS,MAX_MONEY_FORMATS,moneyFormats,effectiveMoneyFormats,canEnableMoney,TEAM_FORMATS,FORMAT_PLAYER_REQ,formatEligible,formatReqLabel,needsTeam,togglePlayerTeam,FORMAT_OPTIONS,OPT_LABELS,DEFAULT_FORMAT_OPT,defaultFmtOpt,optFor,toggleFormatSelection,formatUsesHandicap,COURSES,courseZones,zoneOptions,toggleZone,swapZones,zoneOrderLabel,holeZoneLabel,holeShortLabel,splitHandicap,receivedArray,allocLabel,handicapDetail,verbalActive,nextGive,verbalGive,verbalReceivedArray,verbalDetail,normalizeRosterEntry,upsertRoster,removeRoster,applyRosterToPlayer,strokesReceived,effectiveHandicaps,capped,stablefordPts,matchResult,normalizePairs,pairsFor,pairLabel,presetPairs,pairReceivedArray,pairNets,duelPairsFor,duelCalc,normalizeSixesOrder,sixesSegments,sixesCalc,sixesBallOf,sixesSidesOf,sixesBonusOf,sixesCarryCapOf,sixesEaglePoints,sixesBonusPoints,sixesBonusKind,SIXES_BALL_LABEL,tinBonusOf,tinCarryCapOf,teamSidesCalc,highLowCalc,bestTotalHoleTeams,bestTotalCalc,snakeCalc,FORMAT_CATEGORIES,skinsCalc,vegasCalc,vegasHoleTeams,peoriaCalc,olympicCalc,birdieCalc,BIRDIE_TABLE,moneyUnit,moneyModeOf,moneyAlgoLabel,loserCapMultOf,loserCapUnits,loserCapAmount,loserCapAmountFromMult,loserCapDisplayMult,loserCapLabel,loserCapNote,winnerFundCapAmtOf,winnerFundCapNote,moneyUseOf,moneyUseNote,largestRemainderUnits,allocateUnitsProportional,MONEY_HOLE_DESC,pairwiseHoleNet,holeMoneyPoints,settleMoney,settleNetPoints,isPairwiseFormat,pairwiseNetPoints,netPointsFor,settleMoneyFor,pairwiseDetail,settlementTable,settlementTableText,holeBreakdown,holeBreakdownText,holeBreakdownRawText,whsDifferential,whsIndex,whsRecordDifferential,computeAll,holeData,countbackSegments,rankWithTie,drawHiddenHoles,normalizeHoleList,parseHoleList,peoriaDefaultCount,peoriaHiddenHoles,OLYMPIC_MEDALS,zoneParNote,COURSE_COORDS,haversineKm,inTaiwanArea,nearestCourse,parseParSI,courseSearchLinks,scoreMark,scorecardModel,parseImportedText,parseImportedCSV,parseImportedJSON,parseScorecardText,normalizeImported,mergeImportedPages,parseImportedTableRows,parseImportedHTML,impParseScoreTokens,impExtractWords,impWordRows,impFitHoleSeq,impDetectGrid,impWordCandidates,impAssembleGrid,impSolveNine,impPreprocessPixels,impEstimateSkew,impDetectQuad,impWarpPerspective,impShadowNormalize,impCellGray,cleanNameText,impQuality,impLabelKind,impExcludedExactName,impNameSuspect,impFuzzyName,impSisFromHdcp,impMatchCourse,impCourseDate,mergeKnownPlayers,applyPlayerChoice,isValidHcp,sanitizeHcp,HCP_MIN,HCP_MAX,impDetectGrids,impHoleRowLabels,impStatRowKind,impProjectionAdjust,impScorecardEvidence,impToken,impLineTokens,impParseVerticalText,impParseTransposedText,impParseHolePairsText,impZoneToken,resultImageData,simplifyResultImageData,qrShareNotes,encodeResultShare,decodeResultShare,chooseResultShare,qrLzCompress,qrLzDecompress,qrB64Encode,qrB64Decode};
+if(typeof module!=="undefined")module.exports={COURSE_ZONE_DATA,zoneParSI,DRAFT_KEY,makeDraft,parseDraft,normalizeDraftState,draftHasInput,draftHasRecord,draftSummaryText,MAX_FORMATS,MAX_MONEY_FORMATS,moneyFormats,effectiveMoneyFormats,canEnableMoney,TEAM_FORMATS,FORMAT_PLAYER_REQ,formatEligible,formatReqLabel,needsTeam,togglePlayerTeam,FORMAT_OPTIONS,OPT_LABELS,DEFAULT_FORMAT_OPT,defaultFmtOpt,optFor,toggleFormatSelection,formatUsesHandicap,COURSES,courseZones,zoneOptions,toggleZone,swapZones,zoneOrderLabel,holeZoneLabel,holeShortLabel,splitHandicap,receivedArray,allocLabel,handicapDetail,verbalActive,nextGive,verbalGive,verbalReceivedArray,verbalDetail,normalizeRosterEntry,upsertRoster,removeRoster,applyRosterToPlayer,strokesReceived,effectiveHandicaps,capped,stablefordPts,matchResult,normalizePairs,pairsFor,pairLabel,presetPairs,pairReceivedArray,pairNets,duelPairsFor,duelCalc,normalizeSixesOrder,sixesSegments,sixesCalc,sixesBallOf,sixesSidesOf,sixesBonusOf,sixesCarryCapOf,sixesEaglePoints,sixesBonusPoints,sixesBonusKind,SIXES_BALL_LABEL,tinBonusOf,tinCarryCapOf,teamSidesCalc,highLowCalc,bestTotalHoleTeams,bestTotalCalc,snakeCalc,FORMAT_CATEGORIES,skinsCalc,vegasCalc,vegasHoleTeams,peoriaCalc,olympicCalc,birdieCalc,BIRDIE_TABLE,moneyUnit,moneyModeOf,moneyAlgoLabel,loserCapMultOf,loserCapUnits,loserCapAmount,loserCapAmountFromMult,loserCapDisplayMult,loserCapLabel,loserCapNote,winnerFundCapAmtOf,winnerFundCapNote,moneyUseOf,moneyUseNote,largestRemainderUnits,allocateUnitsProportional,MONEY_HOLE_DESC,pairwiseHoleNet,holeMoneyPoints,settleMoney,settleNetPoints,isPairwiseFormat,pairwiseNetPoints,netPointsFor,settleMoneyFor,pairwiseDetail,settlementTable,settlementTableText,holeBreakdown,holeBreakdownText,holeBreakdownRawText,whsDifferential,whsIndex,whsRecordDifferential,computeAll,holeData,countbackSegments,rankWithTie,drawHiddenHoles,normalizeHoleList,parseHoleList,peoriaDefaultCount,peoriaHiddenHoles,OLYMPIC_MEDALS,zoneParNote,COURSE_COORDS,haversineKm,inTaiwanArea,nearestCourse,parseParSI,courseSearchLinks,scoreMark,scorecardModel,parseImportedText,parseImportedCSV,parseImportedJSON,parseScorecardText,normalizeImported,mergeImportedPages,parseImportedTableRows,parseImportedHTML,impParseScoreTokens,impExtractWords,impWordRows,impFitHoleSeq,impDetectGrid,impWordCandidates,impAssembleGrid,impSolveNine,impPreprocessPixels,impEstimateSkew,impDetectQuad,impWarpPerspective,impShadowNormalize,impCellGray,cleanNameText,impQuality,impLabelKind,impExcludedExactName,impNameSuspect,impFuzzyName,impSisFromHdcp,impMatchCourse,impCourseDate,mergeKnownPlayers,applyPlayerChoice,isValidHcp,sanitizeHcp,HCP_MIN,HCP_MAX,impDetectGrids,impHoleRowLabels,impStatRowKind,impProjectionAdjust,impScorecardEvidence,impToken,impLineTokens,impParseVerticalText,impParseTransposedText,impParseHolePairsText,impZoneToken,resultImageData,simplifyResultImageData,qrShareNotes,encodeResultShare,decodeResultShare,chooseResultShare,qrLzCompress,qrLzDecompress,qrB64Encode,qrB64Decode};
 </script>
 <!-- QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase,
      Licensed under the MIT license (http://www.opensource.org/licenses/mit-license.php),
@@ -4769,11 +4873,12 @@ function restoreDraft(){
  let raw=null;try{raw=store.get(DRAFT_KEY);}catch(e){}
  const d=parseDraft(raw);
  if(!d){if(raw)store.remove(DRAFT_KEY);return false;} // 舊版/損壞草稿自動清除重開
- // 資料清除原則（專家討論）：重新開啟＝新開一場，上一場全清（遊戲勾選、逐項規則、
- // 球員成績、球場選擇都不留），只保留本人/常用選手/已保存紀錄；
- // 唯一例外：上一場已輸入成績（進行中未結算）不默默清掉，先問繼續上一場或開新場清除。
+ // 開啟原則（Yang 2027-01-01）：每次開啟只要有上次記錄（設定過球場/球員/賽制，
+ // 或已輸入成績），先詢問接續上次記錄或開新的一局，不默默清掉也不默默還原；
+ // 開新的一局＝全清上一場（遊戲勾選、逐項規則、球員成績、球場選擇都不留），
+ // 只保留本人/常用選手/已保存紀錄。完全空白的預設草稿不算上次記錄，直接開新局。
  if(d.state.exampleLoaded){store.remove(DRAFT_KEY);return false;} // 舊版範例草稿直接清除，開啟回開局頁
- if(!draftHasInput(d.state)){store.remove(DRAFT_KEY);return false;}
+ if(!draftHasRecord(d.state,d.extra)){store.remove(DRAFT_KEY);return false;}
  try{
  restoring=true;
  const keep={profile:state.profile,roster:state.roster};
@@ -4795,9 +4900,10 @@ function restoreDraft(){
  showTab(d.tab||"setup");
  if(state.tab==="result")renderResults();if(state.tab==="personal")renderPersonal();
  restoring=false;dirty=true;
- // 進行中保護：已輸入成績重新開啟，先問，不默默還原也不默默清除
- ask("上一場已輸入成績，尚未清除。要繼續上一場，還是開新場並清除上一場（遊戲勾選、逐項規則、球員成績、球場選擇全清）？本人資料、常用選手與已保存紀錄都會保留。",
-  function(){toast("繼續上一場");},"繼續上一場","開新場清除",startNewGame);
+ // 每次開啟先問：接續上次記錄（回到離開時那一頁/那一洞），或開新的一局（清除上次記錄）
+ ask("要接續上次記錄，還是開新的一局？\n\n"+draftSummaryText(d)+
+  "\n\n接續＝回到離開時那一頁。\n開新局＝清除上次記錄（本人、常用選手、已保存紀錄保留）。",
+  function(){toast("接續上次記錄");},"接續上次記錄","開新的一局",startNewGame);
  return true;
  }catch(e){restoring=false;store.remove(DRAFT_KEY);return false;}}
 function clearDraft(){ask("開新場並清除上一場？遊戲勾選、逐項規則、球員成績、球場選擇將全部清除，尚未保存的本場成績會刪除。本人資料、常用選手與已保存紀錄不受影響。",
@@ -5012,27 +5118,52 @@ function pickPlayerSource(pi,v){ // 每位球員來源：自填／設為本人�
  state.players=applyPlayerChoice(state.players,pi,entry);
  toast(`球員${pi+1}已帶入${entry.from}「${entry.name}」（差點${entry.hcp}）`);
  renderSetup();renderScore();}
-function editPlayerName(pi,value){
+function syncPlayerRowsDOM(){ // 不重繪開局頁，只把各列來源/姓名/差點顯示同步成state（值不同才改，不擾動正在輸入的欄位）
+ const known=knownPlayers();
+ document.querySelectorAll("#players .playerrow").forEach((row,i)=>{
+  const p=state.players[i];if(!p)return;
+  const sel=row.querySelector("select"),inputs=row.querySelectorAll("input");
+  if(inputs[0]&&inputs[0].value!==p.name)inputs[0].value=p.name;
+  if(inputs[1]&&inputs[1].value!==String(p.hcp))inputs[1].value=p.hcp;
+  if(!sel)return;
+  let val="manual";
+  if(p.src==="self")val="self";
+  else if(p.src==="roster"){const ki=known.findIndex(e=>e.src!=="self"&&e.name===p.name);
+   val=ki>=0?"known:"+ki:"manual";}
+  if(sel.value!==val)sel.value=val;
+  const selfOpt=sel.querySelector('option[value="self"]');
+  if(selfOpt&&state.profile)selfOpt.textContent=
+   `${p.src==="self"?"本人 ✓":"設為本人"}：${state.profile.name}（差點${state.profile.hcp}）`;});}
+function scheduleVerbalRefresh(){ // 離開姓名/差點欄位當下不重繪口頭區：重繪會換掉使用者正要點的口頭勾選、點擊被吃掉；延遲刷新讓點擊先完成
+ clearTimeout(window.__verbalRefreshT);
+ window.__verbalRefreshT=setTimeout(()=>renderVerbal(),350);}
+function editPlayerName(pi,value,el){
  const name=cleanNameText(value)||`球員${pi+1}`;
+ if(el&&el.value!==name)el.value=name;
  const entry=knownPlayers().find(e=>e.name===name);
  if(entry){state.players=applyPlayerChoice(state.players,pi,entry);
   toast(`已帶入${entry.from}「${entry.name}」差點 ${entry.hcp}`);}
  else state.players[pi]={...state.players[pi],name,src:"manual"};
- renderSetup();renderScore();}
-function editPlayerHcp(pi,value){
+ // 輕量刷新不重繪開局頁：打字時已即時寫入（livePlayerInput）且口頭區已即時跟著改，
+ // 離開欄位只同步各列顯示、延遲刷新口頭區、更新記分與草稿，下一個點擊不會被吃掉。
+ syncPlayerRowsDOM();scheduleVerbalRefresh();renderScore();saveDraft();}
+function editPlayerHcp(pi,value,el){
  const p=state.players[pi];if(!p)return;
  const raw=String(value).trim();
  if(raw===""||!isValidHcp(raw)){ // 清空/超範圍（0–54外，如183）擋下還原原值，不默默存；明確填0照0
   if(raw!=="")toast(`差點須為0–54，「${raw}」未採用，已還原${p.hcp}（點欄位會全選，直接打新數字）`);
-  renderSetup();renderScore();return;}
+  if(el)el.value=p.hcp;scheduleVerbalRefresh();renderScore();return;}
  const hcp=+raw;
  if(p.src==="self"&&state.profile){ // 本人列改差點同步個人資料，兩邊一致
   state.profile={...state.profile,hcp};
   store.set("golfProfile",JSON.stringify(state.profile));
   store.set(PROFILE_HCP_FIX_KEY,"1");
-  state.players[pi]={...p,hcp};}
+  state.players[pi]={...p,hcp};
+  const profHcp=$("profHcp");if(profHcp&&profHcp.value!==String(hcp))profHcp.value=hcp;
+  const sum=document.querySelector("#profileBox summary");
+  if(sum)sum.textContent=`本人資料（只存這支手機・已設為球員${pi+1}）：${state.profile.name}・差點${hcp}（點開修改／清除）`;}
  else state.players[pi]={...p,hcp,src:p.src==="roster"?"manual":(p.src||"manual")};
- renderSetup();renderScore();}
+ syncPlayerRowsDOM();scheduleVerbalRefresh();renderScore();saveDraft();}
 function addPlayerToRoster(pi){const p=state.players[pi];if(!p)return;
  if(p.src==="self"){
   toast("本人資料已與名冊整合，不需加入常用");return;}
@@ -5065,26 +5196,34 @@ function renderRoster(){
  ${state.rosterMsg?`<p class="ok">${escHtml(state.rosterMsg)}</p>`:""}
  <details><summary>常用選手說明</summary><p><small>只存在這支手機。開局每一位球員都可用下拉選「紀錄」帶入以往存過的人名（常用＋已保存紀錄）與差點、選「設為本人」帶入個人資料（任何順位），或選「自填」現場填。</small></p></details>
  </details>`;}
+function harvestPlayerInputs(){ // 已輸入但尚未離開欄位（change未觸發）的球員姓名/差點先收進state：口頭約定、草稿、開始記分都沿用已輸入球員資料，不用重新輸入
+ const rows=document.querySelectorAll("#players .playerrow");
+ rows.forEach((row,i)=>{const p=state.players[i];if(!p)return;
+  const inputs=row.querySelectorAll("input");if(inputs.length<2)return;
+  const name=cleanNameText(inputs[0].value);if(name)p.name=name;
+  const raw=String(inputs[1].value).trim();if(raw!==""&&isValidHcp(raw))p.hcp=+raw;});}
+function livePlayerInput(){harvestPlayerInputs();renderVerbal();saveDraft();} // 打字當下就寫入並即時刷新口頭區姓名，不重繪球員欄位（不搶焦點/鍵盤）
 function syncVerbal(){const v=state.verbal;v.gives=v.gives||[];
  while(v.gives.length<state.players.length)v.gives.push({front:0,back:0});
  v.gives.length=state.players.length;v.gives.forEach(g=>{g.front=Math.max(0,Math.min(18,Math.round(+g.front||0)));g.back=Math.max(0,Math.min(18,Math.round(+g.back||0)));});
  if(v.strongest>=state.players.length)v.strongest=0;}
-function setVerbalEnabled(on){state.verbal.enabled=on;state.verbalOpen=true;syncVerbal();renderSetup();renderScore();}
-function setStrongest(i){state.verbal.strongest=i;state.verbalOpen=true;renderSetup();renderScore();}
-function stepGive(pi,side,action){syncVerbal();const g=state.verbal.gives[pi];
+function setVerbalEnabled(on){harvestPlayerInputs();state.verbal.enabled=on;state.verbalOpen=true;syncVerbal();renderSetup();renderScore();}
+function setStrongest(i){harvestPlayerInputs();state.verbal.strongest=i;state.verbalOpen=true;renderSetup();renderScore();}
+function stepGive(pi,side,action){harvestPlayerInputs();syncVerbal();const g=state.verbal.gives[pi];
  g[side]=nextGive(g[side],action);state.verbalOpen=true;renderSetup();renderScore();}
-function renderVerbal(){syncVerbal();const v=state.verbal;const two=state.pars.length>9;
+function renderVerbal(){clearTimeout(window.__verbalRefreshT);syncVerbal();const v=state.verbal;const two=state.pars.length>9;
  const stepper=(pi,side,label)=>`<span class="vstep"><span>${label}</span><button class="vnum" title="點數字減少1洞（最低0）" onclick="stepGive(${pi},'${side}','down')">${v.gives[pi][side]}</button><button title="增加1桿，每九上限18（超過9最難洞讓2桿），18再點回0" onclick="stepGive(${pi},'${side}','up')">＋</button></span>`;
  $("verbalBox").innerHTML=`<details class="verbal${v.enabled?" on":""}" ${state.verbalOpen||v.enabled?"open":""} ontoggle="state.verbalOpen=this.open">
  <summary>口頭約定讓分（以最強者為基準）<span class="verbalTag">${v.enabled?"已啟用・取代差點":"不用差點・直接約讓幾桿"}</span></summary>
  <label class="verbalToggle"><input type=checkbox style="width:auto;transform:scale(1.4)" ${v.enabled?"checked":""} onchange="setVerbalEnabled(this.checked)"> 啟用口頭約定讓分（取代差點讓桿）</label>
+ <p style="margin:6px 0 0"><small>沿用上方「2. 球員」已輸入的姓名與差點，不用重新輸入；上方改名或改差點，這裡即時跟著改。</small></p>
  ${v.enabled?`<p style="margin:8px 0 4px"><b>選最強者（基準）</b></p><div class="strongrow" style="grid-template-columns:repeat(${state.players.length},minmax(0,1fr))">${state.players.map((p,i)=>
    `<button class="${v.strongest===i?"on":""}" title="${escHtml(p.name)}" onclick="setStrongest(${i})">${escHtml(p.name)}</button>`).join("")}</div>
  <p style="margin:6px 0">${escHtml(state.players[v.strongest].name)}讓每位其他球員幾桿（前九/後九在最難洞讓桿，超過9最難洞讓2桿，上限18）：</p>`+
-  state.players.map((p,i)=>i===v.strongest?`<div class="vrow one"><b class="vname" title="${escHtml(p.name)}">${escHtml(p.name)}</b><span>最強者基準，0洞</span></div>`
-   :`<div class="vrow${two?"":" one"}"><b class="vname" title="${escHtml(p.name)}">${escHtml(p.name)}</b>${stepper(i,"front",two?"前九":"第一輪")}${two?stepper(i,"back","後九"):""}</div>`).join("")+
+  state.players.map((p,i)=>i===v.strongest?`<div class="vrow one"><b class="vname" title="${escHtml(p.name)}">${escHtml(p.name)}<small> 差點${p.hcp}</small></b><span>最強者基準，0洞</span></div>`
+   :`<div class="vrow${two?"":" one"}"><b class="vname" title="${escHtml(p.name)}">${escHtml(p.name)}<small> 差點${p.hcp}</small></b>${stepper(i,"front",two?"前九":"第一輪")}${two?stepper(i,"back","後九"):""}</div>`).join("")+
   `<details><summary>口頭約定操作說明</summary><p><small>操作：點「＋」增加讓桿（每九上限18，超過9在最難洞讓2桿，18再點回0），點數字本身減少1桿（最低0），以最強者為基準只有讓、沒有負數。例：A最強，B前3後3、C前1後1；B對C的差額以對A讓桿數相減推導（B比C多讓前2後2）。目前讓桿用口頭約定，各賽制差點讓桿設定已停用顯示。</small></p></details>`
-  :`<details><summary>口頭約定說明</summary><p><small>勾選啟用後選最強者，再設定他讓每人前九/後九幾桿（每九上限18）。</small></p></details>`}
+  :`<details><summary>口頭約定說明</summary><p><small>沿用上方已輸入的球員資料，不用重新輸入。勾選啟用後選最強者，再設定他讓每人前九/後九幾桿（每九上限18）。</small></p></details>`}
  </details>`;}
 
 function peoriaBoxHTML(inResult){ // 新新貝利亞：隨機抽取（密封，結算公布）／指定洞（主辦機關宣布，結算時輸入）
@@ -5444,7 +5583,7 @@ function renderSetup(){
  pruneIneligibleFormats(); // 人數不符的遊戲不讓選：已選者先取消（人數變更/匯入/還原草稿都經這裡）
  $("date").value=state.date; if(!$("courseSelect").options.length)renderCourseOptions();
  const np=$("nplayers");np.innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<option ${n===state.players.length?"selected":""}>${n}</option>`).join("");
- np.onchange=()=>{const n=+np.value;while(state.players.length<n)state.players.push({name:"球員"+(state.players.length+1),hcp:18,team:state.players.length%2?"B":"A",src:"manual"});
+ np.onchange=()=>{harvestPlayerInputs();const n=+np.value;while(state.players.length<n)state.players.push({name:"球員"+(state.players.length+1),hcp:18,team:state.players.length%2?"B":"A",src:"manual"});
   state.players.length=n;syncVerbal();resetScores();renderSetup();renderScore();renderResults();};
  $("parNote").innerHTML=(state.parConflict?`<span class="badge">資料衝突</span> ${escHtml(state.parConflict)}<br>`:"")+
   (state.parPasted?`<span class="badge">使用者貼上</span> 以下帕/SI 為你貼上帶入，請對記分卡核對，仍可逐洞修改。`:state.parSource?`<span class="badge">實際帕/SI</span> 已帶入 ${escHtml(state.course)} ${escHtml(state.zoneLabel)} 帕/SI，請對記分卡核對，仍可逐洞修改。`:`<span class="badge">標準模板</span> 以下非球場實際資料，請依記分卡修改。`);
@@ -5466,8 +5605,8 @@ function renderSetup(){
       const e=known[ki];
       return`<option value="known:${ki}" ${val==="known:"+ki?"selected":""}>紀錄：${escHtml(e.name)}（差點${e.hcp}）</option>`;}).join("")+`</optgroup>`:"");
    return `<div class="playerrow"><select aria-label="球員${i+1}來源（自填／設為本人／紀錄）" onchange="pickPlayerSource(${i},this.value)">${opts}</select>
-   <input value="${escHtml(p.name)}" aria-label="球員${i+1}姓名" onchange="editPlayerName(${i},this.value)">
-   <input class="hcpInput" type=number min=0 max=54 step="0.1" inputmode="decimal" value="${p.hcp}" placeholder="差點0–54" aria-label="球員${i+1}差點（0–54，點選全選取代）" title="差點0–54；點欄位全選，直接打新數字取代" onfocus="this.select()" onclick="this.select()" onchange="editPlayerHcp(${i},this.value)"></div>`;
+   <input value="${escHtml(p.name)}" aria-label="球員${i+1}姓名" oninput="livePlayerInput()" onchange="editPlayerName(${i},this.value,this)">
+   <input class="hcpInput" type=number min=0 max=54 step="0.1" inputmode="decimal" value="${p.hcp}" placeholder="差點0–54" aria-label="球員${i+1}差點（0–54，點選全選取代）" title="差點0–54；點欄位全選，直接打新數字取代" onfocus="this.select()" onclick="this.select()" oninput="livePlayerInput()" onchange="editPlayerHcp(${i},this.value,this)"></div>`;
   }).join("");}
  renderVerbal();
  $("puttsSeg").innerHTML=[["off","關"],["on","開"]].map(([v,n])=>`<button class="${state.putts===v?"on":""}" onclick="state.putts='${v}';renderSetup()">${n}</button>`).join("");
@@ -5567,7 +5706,7 @@ function applyFmtOpt(f,k,v){ // 只套用不重繪；金額上限擋下回傳fal
 function setFmtOpt(f,k,v){
  if(!applyFmtOpt(f,k,v)){renderSetupAnchored();return;}
  renderSetupAnchored();renderScore();renderResults();} // 結果頁修正規則即時重算
-function collect(){const custom=cleanNameText($("course").value);if(custom)state.course=custom;state.date=$("date").value;}
+function collect(){harvestPlayerInputs();const custom=cleanNameText($("course").value);if(custom)state.course=custom;state.date=$("date").value;}
 function startGame(){collect();
  const pending=state.formats.filter(f=>!fmtConfigured.has(f));
  const go=()=>{showTab("score");renderScore();};
